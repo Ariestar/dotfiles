@@ -419,8 +419,8 @@ def jcat [file: string] {
 
 $env.STARSHIP_SHELL = "nu"
 $env.PROMPT_COMMAND = { || starship prompt --cmd-duration $env.CMD_DURATION_MS }
-# 右侧 prompt 已合并到主 prompt，省一次 starship 启动
-$env.PROMPT_COMMAND_RIGHT = ""
+# 右侧 prompt：内存占用（starship prompt --right 单独渲染）
+$env.PROMPT_COMMAND_RIGHT = { || starship prompt --right }
 $env.PROMPT_INDICATOR = ""
 $env.PROMPT_INDICATOR_VI_INSERT = ""
 $env.PROMPT_INDICATOR_VI_NORMAL = ""

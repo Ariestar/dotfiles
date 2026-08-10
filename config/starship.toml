@@ -1,17 +1,32 @@
-# Starship 配置文件
-# ~/.config/starship.toml
+# Starship 配置文件 (Catppuccin Mocha)
+# ~/.config/starship.toml（暗色主题；浅色对应 starship_light.toml）
+# 调色板来源: https://github.com/catppuccin/starship (MIT)
 
-# 整体格式
+"$schema" = 'https://starship.rs/config-schema.json'
+
+palette = "catppuccin_mocha"
+
+# 整体格式（custom 模块必须用 ${} 包裹，否则会被拆成字面量）
 format = """
+${custom.gituser}\
 $directory\
 $git_branch\
 $git_status\
+$git_state\
+$nodejs\
+$python\
+$rust\
+$golang\
+$java\
+$docker_context\
 $cmd_duration\
+$status\
+$time\
 $line_break\
 $character"""
 
-# 右侧提示符
-right_format = """$memory_usage $cmd_duration $time"""
+# 右侧提示符（nushell 通过 starship prompt --right 渲染）
+right_format = "$memory_usage"
 
 # 扫描超时
 scan_timeout = 10
@@ -22,9 +37,27 @@ command_timeout = 500
 # 在新行添加空行
 add_newline = false
 
+# Git 作者：从 git config 读取，仅在 git 仓库内显示
+[custom.gituser]
+description = "Git user.name"
+command = "git config user.name"
+when = true
+shell = ["cmd.exe", "/c"]
+style = "bold mauve"
+format = "[$output]($style) "
+
+# 关掉系统 username，避免和 gituser 重复
+[username]
+disabled = true
+
+[hostname]
+ssh_only = true
+style = "bold sky"
+format = "at [$hostname]($style) "
+
 # 目录
 [directory]
-style = "bold green"
+style = "bold lavender"
 format = "[$path]($style)[$read_only]($read_only_style) "
 truncation_length = 3
 truncate_to_repo = true
@@ -33,23 +66,86 @@ read_only = " 🔒"
 # Git 分支
 [git_branch]
 symbol = "󰊢 "
-style = "bold magenta"
+style = "bold mauve"
 format = "on [$symbol$branch]($style) "
 
 # Git 状态
 [git_status]
-style = "bold red"
+style = "red"
 format = "[$all_status$ahead_behind]($style)"
 conflicted = "⚔ "
-ahead = "⇡${count} "
-behind = "⇣${count} "
-diverged = "⇕⇡${ahead_count}⇣${behind_count} "
-untracked = "?${count} "
-stashed = "📦 "
-modified = "!${count} "
-staged = "+${count} "
-renamed = "»${count} "
-deleted = "✘${count} "
+ahead = "[⇡${count}](green) "
+behind = "[⇣${count}](yellow) "
+diverged = "[⇕⇡${ahead_count}⇣${behind_count}](peach) "
+untracked = "[?${count}](blue) "
+stashed = "[📦](mauve) "
+modified = "[!${count}](yellow) "
+staged = "[+${count}](green) "
+renamed = "[»${count}](teal) "
+deleted = "[✘${count}](red) "
+
+# Git 操作进行中（merge/rebase/cherry-pick）
+[git_state]
+style = "peach"
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+
+# 性能杀手，保持关闭
+[git_metrics]
+disabled = true
+
+[git_commit]
+disabled = true
+
+# 语言版本（关键：detect_extensions = [] 不扫后缀）
+[nodejs]
+symbol = " "
+style = "bold green"
+format = "via [$symbol($version )]($style)"
+detect_extensions = []
+detect_files = ["package.json", ".nvmrc", ".node-version"]
+detect_folders = []
+
+[python]
+symbol = " "
+style = "bold yellow"
+format = 'via [${symbol}${pyenv_prefix}(${version})(\($virtualenv\) )]($style)'
+detect_extensions = []
+detect_files = ["pyproject.toml", "requirements.txt", "Pipfile", ".python-version"]
+detect_folders = []
+
+[rust]
+symbol = " "
+style = "bold maroon"
+format = "via [$symbol($version )]($style)"
+detect_extensions = []
+detect_files = ["Cargo.toml"]
+detect_folders = []
+
+[golang]
+symbol = " "
+style = "bold blue"
+format = "via [$symbol($version )]($style)"
+detect_extensions = []
+detect_files = ["go.mod", "go.sum", "go.work"]
+detect_folders = []
+
+[java]
+symbol = "☕ "
+style = "bold peach"
+format = "via [$symbol($version )]($style)"
+detect_extensions = []
+detect_files = ["pom.xml", "build.gradle", "build.gradle.kts", "deps.edn"]
+detect_folders = []
+
+# Docker：只在有 Dockerfile/compose 时显示
+[docker_context]
+symbol = "󰡨 "
+style = "bold sky"
+format = "via [$symbol$context]($style) "
+only_with_files = true
+detect_files = ["docker-compose.yml", "docker-compose.yaml", "Dockerfile"]
+detect_extensions = []
+detect_folders = []
 
 # 命令执行时间
 [cmd_duration]
@@ -57,16 +153,24 @@ min_time = 500
 style = "bold yellow"
 format = "[$duration]($style) "
 
+# 退出码（出错时显示）
+[status]
+disabled = false
+style = "bold red"
+symbol = "✘ "
+success_symbol = ""
+format = '[$symbol$maybe_int]($style) '
+
 # 提示符字符
 [character]
-success_symbol = "[❯](bold cyan)"
-error_symbol = "[❯](bold red)"
-vimcmd_symbol = "[❮](bold green)"
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](mauve)"
 
-# 时间（右侧）
+# 时间
 [time]
 disabled = false
-style = "bold cyan"
+style = "subtext0"
 format = "[$time]($style)"
 time_format = "%H:%M:%S"
 
@@ -74,16 +178,103 @@ time_format = "%H:%M:%S"
 [memory_usage]
 disabled = false
 threshold = 0
-style = "bold green"
+style = "bold teal"
 symbol = "󰍛 "
 format = "[$symbol$ram_pct]($style) "
 
-# 语言版本（可选，按需启用）
-[nodejs]
+# 其余全关，省时间（与 starship_light.toml 一致）
+[package]
+disabled = true
+[kubernetes]
+disabled = true
+[aws]
+disabled = true
+[gcloud]
+disabled = true
+[azure]
+disabled = true
+[lua]
+disabled = true
+[bun]
+disabled = true
+[deno]
+disabled = true
+[c]
+disabled = true
+[cpp]
+disabled = true
+[ruby]
+disabled = true
+[php]
+disabled = true
+[kotlin]
+disabled = true
+[swift]
+disabled = true
+[dart]
+disabled = true
+[elixir]
+disabled = true
+[haskell]
+disabled = true
+[ocaml]
+disabled = true
+[zig]
+disabled = true
+[dotnet]
+disabled = true
+[erlang]
+disabled = true
+[nim]
+disabled = true
+[crystal]
+disabled = true
+[julia]
+disabled = true
+[perl]
+disabled = true
+[scala]
+disabled = true
+[vlang]
+disabled = true
+[conda]
+disabled = true
+[pixi]
+disabled = true
+[helm]
+disabled = true
+[terraform]
+disabled = true
+[pulumi]
+disabled = true
+[nix_shell]
 disabled = true
 
-[python]
-disabled = true
-
-[rust]
-disabled = true
+# 调色板定义（必须放在 palette = 行之后）
+[palettes.catppuccin_mocha]
+rosewater = "#f5e0dc"
+flamingo = "#f2cdcd"
+pink = "#f5c2e7"
+mauve = "#cba6f7"
+red = "#f38ba8"
+maroon = "#eba0ac"
+peach = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+teal = "#94e2d5"
+sky = "#89dceb"
+sapphire = "#74c7ec"
+blue = "#89b4fa"
+lavender = "#b4befe"
+text = "#cdd6f4"
+subtext1 = "#bac2de"
+subtext0 = "#a6adc8"
+overlay2 = "#9399b2"
+overlay1 = "#7f849c"
+overlay0 = "#6c7086"
+surface2 = "#585b70"
+surface1 = "#45475a"
+surface0 = "#313244"
+base = "#1e1e2e"
+mantle = "#181825"
+crust = "#11111b"

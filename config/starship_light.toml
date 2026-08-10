@@ -1,7 +1,11 @@
-# starship_light.toml — 浅色背景变体
+# starship_light.toml — Catppuccin Latte（浅色背景变体）
 # 与 starship.toml 结构一致，仅颜色换成浅色背景可读的深色调
-# 由 shell 根据 $env.WT_THEME == "light" 时通过 STARSHIP_CONFIG 指向本文件
+# 由 shell 根据系统深浅色通过 STARSHIP_CONFIG 指向本文件
+# 调色板来源: https://github.com/catppuccin/starship (MIT)
+
 "$schema" = 'https://starship.rs/config-schema.json'
+
+palette = "catppuccin_latte"
 
 # ─────────────────────────────────────────────
 # 整体格式
@@ -19,26 +23,26 @@ $golang\
 $java\
 $docker_context\
 $cmd_duration\
+$status\
 $time\
 $line_break\
-$status\
 $character"""
 
-right_format = ""
+right_format = "$memory_usage"
 
 add_newline = true
 command_timeout = 500
 scan_timeout = 30
 
 # ─────────────────────────────────────────────
-# 作者：从 git config 读取，仅在 git 仓库内显示
+# Git 作者：从 git config 读取，仅在 git 仓库内显示
 # ─────────────────────────────────────────────
 [custom.gituser]
 description = "Git user.name"
 command = "git config user.name"
 when = true
 shell = ["cmd.exe", "/c"]
-style = "#9a6700 bold"
+style = "bold mauve"
 format = "[$output]($style) "
 
 # 关掉系统 username，避免和 gituser 重复
@@ -47,14 +51,14 @@ disabled = true
 
 [hostname]
 ssh_only = true
-style = "#1a7f37 bold"
+style = "bold sky"
 format = "at [$hostname]($style) "
 
 # ─────────────────────────────────────────────
 # 目录：只显示当前文件夹名
 # ─────────────────────────────────────────────
 [directory]
-style = "#0550ae bold"
+style = "bold lavender"
 format = "[$path]($style) "
 truncation_length = 1
 truncate_to_repo = false
@@ -65,26 +69,26 @@ truncation_symbol = ""
 # ─────────────────────────────────────────────
 [git_branch]
 symbol = ""
-style = "#8250df bold"
+style = "bold mauve"
 format = "on [$branch]($style) "
 
 [git_status]
-style = "#cf222e bold"
+style = "red"
 format = '([$all_status$ahead_behind]($style) )'
-ahead = "[⇡${count}](#1a7f37) "
-behind = "[⇣${count}](#9a6700) "
-diverged = "[⇕⇡${ahead_count}⇣${behind_count}](#9a6700) "
+ahead = "[⇡${count}](green) "
+behind = "[⇣${count}](yellow) "
+diverged = "[⇕⇡${ahead_count}⇣${behind_count}](peach) "
 up_to_date = ""
-untracked = "[?${count}](#0550ae) "
-modified = "[!${count}](#9a6700) "
-staged = "[+${count}](#1a7f37) "
-renamed = "[»${count}](#008080) "
-deleted = "[✘${count}](#cf222e) "
-conflicted = "[=${count}](#cf222e) "
-stashed = "[$${count}](#8250df) "
+untracked = "[?${count}](blue) "
+modified = "[!${count}](yellow) "
+staged = "[+${count}](green) "
+renamed = "[»${count}](teal) "
+deleted = "[✘${count}](red) "
+conflicted = "[=${count}](red) "
+stashed = "[$${count}](mauve) "
 
 [git_state]
-style = "#9a6700 bold"
+style = "peach"
 format = '\([$state( $progress_current/$progress_total)]($style)\) '
 
 # 性能杀手，保持关闭
@@ -98,51 +102,51 @@ disabled = true
 # 语言（关键：detect_extensions = [] 不扫后缀）
 # ─────────────────────────────────────────────
 [nodejs]
-symbol = " "
-style = "#1a7f37"
+symbol = " "
+style = "bold green"
 format = "via [$symbol($version )]($style)"
 detect_extensions = []
 detect_files = ["package.json", ".nvmrc", ".node-version"]
 detect_folders = []
 
 [python]
-symbol = " "
-style = "#9a6700"
+symbol = " "
+style = "bold yellow"
 format = 'via [${symbol}${pyenv_prefix}(${version})(\($virtualenv\) )]($style)'
 detect_extensions = []
 detect_files = ["pyproject.toml", "requirements.txt", "Pipfile", ".python-version"]
 detect_folders = []
 
 [rust]
-symbol = " "
-style = "#cf222e"
+symbol = " "
+style = "bold maroon"
 format = "via [$symbol($version )]($style)"
 detect_extensions = []
 detect_files = ["Cargo.toml"]
 detect_folders = []
 
 [golang]
-symbol = " "
-style = "#0550ae"
+symbol = " "
+style = "bold blue"
 format = "via [$symbol($version )]($style)"
 detect_extensions = []
 detect_files = ["go.mod", "go.sum", "go.work"]
 detect_folders = []
 
 [java]
-symbol = " "
-style = "#cf222e"
+symbol = "☕ "
+style = "bold peach"
 format = "via [$symbol($version )]($style)"
 detect_extensions = []
 detect_files = ["pom.xml", "build.gradle", "build.gradle.kts", "deps.edn"]
 detect_folders = []
 
 # ─────────────────────────────────────────────
-# 容器：只在有 Dockerfile/compose 时显示
+# Docker：只在有 Dockerfile/compose 时显示
 # ─────────────────────────────────────────────
 [docker_context]
-symbol = " "
-style = "#0550ae"
+symbol = "󰡨 "
+style = "bold sky"
 format = "via [$symbol$context]($style) "
 only_with_files = true
 detect_files = ["docker-compose.yml", "docker-compose.yaml", "Dockerfile"]
@@ -154,34 +158,38 @@ detect_folders = []
 # ─────────────────────────────────────────────
 [cmd_duration]
 min_time = 1000
-style = "#9a6700"
+style = "bold yellow"
 format = "took [$duration]($style) "
 
 [status]
 disabled = false
-style = "#cf222e bold"
+style = "bold red"
 symbol = "✘ "
 success_symbol = ""
 format = '[$symbol$maybe_int]($style) '
 
 [character]
-success_symbol = "[❯](#1a7f37 bold)"
-error_symbol = "[❯](#cf222e bold)"
-vimcmd_symbol = "[❮](#8250df bold)"
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](mauve)"
 
 [time]
 disabled = false
-style = "#57606a dimmed"
+style = "subtext0"
 format = "[$time]($style)"
 time_format = "%H:%M"
+
+# 内存使用（右侧）
+[memory_usage]
+disabled = false
+threshold = 0
+style = "bold teal"
+symbol = "󰍛 "
+format = "[$symbol$ram_pct]($style) "
 
 # ─────────────────────────────────────────────
 # 其余全关，省时间（与 starship.toml 一致）
 # ─────────────────────────────────────────────
-[memory_usage]
-disabled = true
-[battery]
-disabled = true
 [package]
 disabled = true
 [kubernetes]
@@ -248,3 +256,32 @@ disabled = true
 disabled = true
 [nix_shell]
 disabled = true
+
+# 调色板定义（必须放在 palette = 行之后）
+[palettes.catppuccin_latte]
+rosewater = "#dc8a78"
+flamingo = "#dd7878"
+pink = "#ea76cb"
+mauve = "#8839ef"
+red = "#d20f39"
+maroon = "#e64553"
+peach = "#fe640b"
+yellow = "#df8e1d"
+green = "#40a02b"
+teal = "#179299"
+sky = "#04a5e5"
+sapphire = "#209fb5"
+blue = "#1e66f5"
+lavender = "#7287fd"
+text = "#4c4f69"
+subtext1 = "#5c5f77"
+subtext0 = "#6c6f85"
+overlay2 = "#7c7f93"
+overlay1 = "#8c8fa1"
+overlay0 = "#9ca0b0"
+surface2 = "#acb0be"
+surface1 = "#bcc0cc"
+surface0 = "#ccd0da"
+base = "#eff1f5"
+mantle = "#e6e9ef"
+crust = "#dce0e8"
