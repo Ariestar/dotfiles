@@ -1,101 +1,68 @@
-# 🔧 Dotfiles
+# Dotfiles
 
-跨平台终端配置文件管理仓库 (Windows & Linux/macOS)。
-Linux/macOS 默认终端组合为 Ptyxis + Zsh + Starship；Windows 为 WezTerm + Nushell + Starship。
+跨平台配置文件管理仓库（Windows / macOS / Linux），由 [chezmoi](https://www.chezmoi.io/) 管理。
+安装方式为符号链接：**改目标文件 = 改仓库**，修改后 `git add/commit/push` 即可同步。
 
-## 📂 目录结构
+## 目录结构
 
 ```text
 dotfiles/
-├── Brewfile          # Homebrew 包清单 (brew bundle)
-├── config/nushell/   # Nushell 配置
-├── config/zsh/       # Linux/macOS Zsh 配置
-├── config/bash/      # Bash 集成 (追加到 ~/.bashrc)
-├── config/git/       # 共享 Git 配置 (delta pager)
-├── config/git/attributes # Git 全局换行规则
-├── config/nvim/      # Neovim (LazyVim)
-├── config/yazi/      # Yazi 文件管理器
-├── config/atuin/     # Shell 历史搜索配置
-├── config/starship.toml # Starship 配置
-├── config/glazewm/   # GlazeWM 配置 (Windows)
-├── config/yasb/      # YASB 状态栏 (Windows)
-└── config/dotfiles.env  # 跨 shell 开关
+├── config/                    # 真实配置文件（chezmoi source）
+│   ├── nushell/               #   Nushell 配置 (config.nu / env.nu)
+│   ├── atuin/                 #   Shell 历史搜索
+│   ├── nvim/                  #   Neovim (LazyVim)
+│   ├── yazi/                  #   Yazi 文件管理器 (含 keymap.toml)
+│   ├── yasb/                  #   Yasb 状态栏
+│   ├── starship.toml          #   Starship 提示符
+│   ├── starship_light.toml    #   Starship 亮色主题
+│   ├── dotfiles.env           #   DOTFILES_ENABLE_* 功能开关
+│   ├── bash/.bashrc
+│   ├── powershell/            #   PowerShell 7 profile
+│   ├── powershell5/           #   Windows PowerShell 5.1 profile
+│   ├── glazewm/               #   GlazeWM 窗口管理器
+│   └── git/attributes         #   Git 全局换行规则
+├── dot_config/                # 安装层：symlink 模板 -> ~/.config/*
+├── dot_glzr/                  # 安装层：~/.glzr/glazewm/config.yaml
+├── Documents/                 # 安装层：~/Documents/PowerShell* profile
+├── agent/                     # AI agent 提示词（不由 chezmoi 安装）
+├── run_once_update-git-config.ps1  # 首装时设置 core.attributesFile
+├── install.sh                 # chezmoi bootstrap 安装脚本
+├── uninstall.sh               # chezmoi destroy 卸载脚本
+└── .chezmoiignore             # 不参与安装的条目
 ```
 
-## ✨ 功能特性
+## 安装
 
-*   **统一终端栈**: Linux 用 Zsh，Windows 用 Nushell，共享 Starship 提示符。
-*   **高可定制**: Zsh/Nushell 语法与别名、Starship 提示符风格可组合调整。
-*   **环境隔离**: 配置文件通过软链接指向本仓库，方便通过 Git 进行版本控制和同步。
-*   **常用别名**: 预设 `g` (git), `ll` (ls) 等常用别名。
+前置要求：Git。chezmoi 缺失时 install.sh 会自动安装
+（Windows: scoop/winget；macOS/Linux: brew/官方脚本）。
 
-## 🚀 快速开始
-
-### 前置要求
-
-在安装配置之前，请确保已安装以下基础工具：
-
-1.  **Git**: 用于管理版本控制。
-2.  **Zsh**: Linux/macOS 交互式 shell (安装脚本会自动通过 Brew 安装)。
-3.  **Nushell**: Windows 交互式 shell。
-4.  **Starship**: 终端提示符。
-5.  **Nerd Fonts**: 为了正确显示图标，请安装并配置 Nerd Font。
-
-### 📦 安装步骤
-
-#### Windows (Nushell + Starship)
-
-安装依赖（示例：winget）：
-
-```powershell
-winget install nushell.nushell
-winget install Starship.Starship
-```
-
-将配置链接到标准位置：
-
-```powershell
-mkdir $env:USERPROFILE\.config -ea 0
-New-Item -ItemType SymbolicLink -Path $env:USERPROFILE\.config\nushell -Target $PWD\config\nushell
-New-Item -ItemType SymbolicLink -Path $env:USERPROFILE\.config\atuin -Target $PWD\config\atuin
-New-Item -ItemType SymbolicLink -Path $env:USERPROFILE\.config\starship.toml -Target $PWD\config\starship.toml
-git config --global core.attributesFile "$env:USERPROFILE/dotfiles/config/git/attributes"
-```
-
-#### Linux / macOS (Homebrew)
-在终端中运行安装脚本：
 ```bash
-# 进入仓库目录
 cd dotfiles
-# 赋予执行权限并运行
-chmod +x install.sh
-./install.sh
+./install.sh        # git-bash / bash 均可
 ```
-> **注意**: 脚本会自动检测并安装 **Homebrew**，然后运行 `brew bundle` 安装 [Brewfile](Brewfile) 中声明的所有依赖 (Zsh, Nushell, Starship, Atuin, etc.) 并建立软链接。也可以单独执行 `brew bundle --file=~/dotfiles/Brewfile`。
 
+install.sh 会：
 
-> **注意**: 脚本会将 `~/.zshrc` 链接到仓库中的 `config/zsh/.zshrc`，将共享 Git 配置 include 到 `~/.gitconfig`，并建立 `~/dotfiles` 的软链接以确保路径一致性。Linux 上还会把 zsh 注册到 `/etc/shells` 并设为登录 shell。
+1. 安装 chezmoi（如缺失）
+2. 建立 `~/dotfiles` 软链（`$env:DOTFILES` 约定，env.nu / PS profile 依赖）
+3. 写入 `~/.config/chezmoi/chezmoi.toml`（sourceDir 指向本仓库）
+4. `chezmoi apply` 安装全部配置
 
-### 常用别名 (Alias)
+## 安装目标
 
-| 别名 | Windows (Nushell) | Linux/macOS (Zsh/Bash) | 说明 |
-| :--- | :--- | :--- | :--- |
-| `g` | `git` | `git` | Git 简写 |
-| `ll` | `ls` (详细) | `lsd -la` | 详细列表 |
-| `la` | `ls -Force` | `lsd -a` | 显示所有文件 (含隐藏) |
-| `cat` | - | `bat` | 语法高亮查看 |
-| `z` | `zoxide` | `zoxide` | 智能目录跳转 |
-| `dot` | `cd $env.DOTFILES` | `cd $DOTFILES` | 快速跳转到配置仓库 |
+| 目标 | 来源 |
+| --- | --- |
+| `~/.config/{nushell,atuin,nvim,yazi,yasb}` | `config/` 对应目录 |
+| `~/.config/{starship.toml,starship_light.toml,dotfiles.env}` | `config/` 对应文件 |
+| `~/.config/git/attributes` | `config/git/attributes` |
+| `~/.bashrc` | `config/bash/.bashrc` |
+| `~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1` | `config/powershell/` |
+| `~/Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1` | `config/powershell5/` |
+| `~/.glzr/glazewm/config.yaml` | `config/glazewm/config.yaml` |
 
-## 🔄 更新配置
+## 日常使用
 
-当你修改了仓库中的配置文件后：
-
-*   **Zsh**: 重启终端或运行 `source ~/.zshrc`
-*   **Nushell**: 重启终端或运行 `source ~/.config/nushell/config.nu`
-
-## 🧭 版本 2.0.0 迁移说明
-
-*   Windows 终端方案统一为 WezTerm + Nushell + Starship。
-*   不再使用 Windows Terminal / PowerShell / Oh My Posh。
-*   Linux 终端方案为 Ptyxis + Zsh + Starship（WezTerm 配置已于 2026-09 移除）。
+- 修改配置：直接编辑 `config/` 下文件，改动即时生效，之后 git 提交
+- 检查状态：`chezmoi diff` / `chezmoi status`
+- 新机器安装：clone 仓库后运行 `./install.sh`
+- 卸载：`./uninstall.sh`（`chezmoi destroy -f` 删除所有受管目标）
