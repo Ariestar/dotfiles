@@ -1,0 +1,250 @@
+# starship_light.toml — 浅色背景变体
+# 与 starship.toml 结构一致，仅颜色换成浅色背景可读的深色调
+# 由 shell 根据 $env.WT_THEME == "light" 时通过 STARSHIP_CONFIG 指向本文件
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# ─────────────────────────────────────────────
+# 整体格式
+# ─────────────────────────────────────────────
+format = """
+${custom.gituser}\
+$directory\
+$git_branch\
+$git_status\
+$git_state\
+$nodejs\
+$python\
+$rust\
+$golang\
+$java\
+$docker_context\
+$cmd_duration\
+$time\
+$line_break\
+$status\
+$character"""
+
+right_format = ""
+
+add_newline = true
+command_timeout = 500
+scan_timeout = 30
+
+# ─────────────────────────────────────────────
+# 作者：从 git config 读取，仅在 git 仓库内显示
+# ─────────────────────────────────────────────
+[custom.gituser]
+description = "Git user.name"
+command = "git config user.name"
+when = true
+shell = ["cmd.exe", "/c"]
+style = "#9a6700 bold"
+format = "[$output]($style) "
+
+# 关掉系统 username，避免和 gituser 重复
+[username]
+disabled = true
+
+[hostname]
+ssh_only = true
+style = "#1a7f37 bold"
+format = "at [$hostname]($style) "
+
+# ─────────────────────────────────────────────
+# 目录：只显示当前文件夹名
+# ─────────────────────────────────────────────
+[directory]
+style = "#0550ae bold"
+format = "[$path]($style) "
+truncation_length = 1
+truncate_to_repo = false
+truncation_symbol = ""
+
+# ─────────────────────────────────────────────
+# Git
+# ─────────────────────────────────────────────
+[git_branch]
+symbol = ""
+style = "#8250df bold"
+format = "on [$branch]($style) "
+
+[git_status]
+style = "#cf222e bold"
+format = '([$all_status$ahead_behind]($style) )'
+ahead = "[⇡${count}](#1a7f37) "
+behind = "[⇣${count}](#9a6700) "
+diverged = "[⇕⇡${ahead_count}⇣${behind_count}](#9a6700) "
+up_to_date = ""
+untracked = "[?${count}](#0550ae) "
+modified = "[!${count}](#9a6700) "
+staged = "[+${count}](#1a7f37) "
+renamed = "[»${count}](#008080) "
+deleted = "[✘${count}](#cf222e) "
+conflicted = "[=${count}](#cf222e) "
+stashed = "[$${count}](#8250df) "
+
+[git_state]
+style = "#9a6700 bold"
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+
+# 性能杀手，保持关闭
+[git_metrics]
+disabled = true
+
+[git_commit]
+disabled = true
+
+# ─────────────────────────────────────────────
+# 语言（关键：detect_extensions = [] 不扫后缀）
+# ─────────────────────────────────────────────
+[nodejs]
+symbol = " "
+style = "#1a7f37"
+format = "via [$symbol($version )]($style)"
+detect_extensions = []
+detect_files = ["package.json", ".nvmrc", ".node-version"]
+detect_folders = []
+
+[python]
+symbol = " "
+style = "#9a6700"
+format = 'via [${symbol}${pyenv_prefix}(${version})(\($virtualenv\) )]($style)'
+detect_extensions = []
+detect_files = ["pyproject.toml", "requirements.txt", "Pipfile", ".python-version"]
+detect_folders = []
+
+[rust]
+symbol = " "
+style = "#cf222e"
+format = "via [$symbol($version )]($style)"
+detect_extensions = []
+detect_files = ["Cargo.toml"]
+detect_folders = []
+
+[golang]
+symbol = " "
+style = "#0550ae"
+format = "via [$symbol($version )]($style)"
+detect_extensions = []
+detect_files = ["go.mod", "go.sum", "go.work"]
+detect_folders = []
+
+[java]
+symbol = " "
+style = "#cf222e"
+format = "via [$symbol($version )]($style)"
+detect_extensions = []
+detect_files = ["pom.xml", "build.gradle", "build.gradle.kts", "deps.edn"]
+detect_folders = []
+
+# ─────────────────────────────────────────────
+# 容器：只在有 Dockerfile/compose 时显示
+# ─────────────────────────────────────────────
+[docker_context]
+symbol = " "
+style = "#0550ae"
+format = "via [$symbol$context]($style) "
+only_with_files = true
+detect_files = ["docker-compose.yml", "docker-compose.yaml", "Dockerfile"]
+detect_extensions = []
+detect_folders = []
+
+# ─────────────────────────────────────────────
+# 命令耗时 / 状态 / 提示符
+# ─────────────────────────────────────────────
+[cmd_duration]
+min_time = 1000
+style = "#9a6700"
+format = "took [$duration]($style) "
+
+[status]
+disabled = false
+style = "#cf222e bold"
+symbol = "✘ "
+success_symbol = ""
+format = '[$symbol$maybe_int]($style) '
+
+[character]
+success_symbol = "[❯](#1a7f37 bold)"
+error_symbol = "[❯](#cf222e bold)"
+vimcmd_symbol = "[❮](#8250df bold)"
+
+[time]
+disabled = false
+style = "#57606a dimmed"
+format = "[$time]($style)"
+time_format = "%H:%M"
+
+# ─────────────────────────────────────────────
+# 其余全关，省时间（与 starship.toml 一致）
+# ─────────────────────────────────────────────
+[memory_usage]
+disabled = true
+[battery]
+disabled = true
+[package]
+disabled = true
+[kubernetes]
+disabled = true
+[aws]
+disabled = true
+[gcloud]
+disabled = true
+[azure]
+disabled = true
+[lua]
+disabled = true
+[bun]
+disabled = true
+[deno]
+disabled = true
+[c]
+disabled = true
+[cpp]
+disabled = true
+[ruby]
+disabled = true
+[php]
+disabled = true
+[kotlin]
+disabled = true
+[swift]
+disabled = true
+[dart]
+disabled = true
+[elixir]
+disabled = true
+[haskell]
+disabled = true
+[ocaml]
+disabled = true
+[zig]
+disabled = true
+[dotnet]
+disabled = true
+[erlang]
+disabled = true
+[nim]
+disabled = true
+[crystal]
+disabled = true
+[julia]
+disabled = true
+[perl]
+disabled = true
+[scala]
+disabled = true
+[vlang]
+disabled = true
+[conda]
+disabled = true
+[pixi]
+disabled = true
+[helm]
+disabled = true
+[terraform]
+disabled = true
+[pulumi]
+disabled = true
+[nix_shell]
+disabled = true

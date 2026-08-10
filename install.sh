@@ -96,6 +96,9 @@ echo -e "\n${CYAN}📂 Linking config files...${NC}"
 # Nushell
 create_symlink "$SCRIPT_DIR/config/nushell" "$CONFIG_DIR/nushell"
 
+# Atuin
+create_symlink "$SCRIPT_DIR/config/atuin" "$CONFIG_DIR/atuin"
+
 # WezTerm
 create_symlink "$SCRIPT_DIR/config/wezterm" "$CONFIG_DIR/wezterm"
 
@@ -107,6 +110,9 @@ create_symlink "$SCRIPT_DIR/config/nvim" "$CONFIG_DIR/nvim"
 
 # Yazi
 create_symlink "$SCRIPT_DIR/config/yazi" "$CONFIG_DIR/yazi"
+
+# Git global attributes
+git config --global core.attributesFile "$DOTFILES_LINK/config/git/attributes"
 
 # Zsh
 create_symlink "$SCRIPT_DIR/config/zsh/.zshrc" "$HOME/.zshrc"

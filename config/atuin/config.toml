@@ -1,0 +1,9 @@
+workspaces = true
+filter_mode = "workspace"
+search_mode = "fuzzy"
+inline_height = 20
+enter_accept = true
+secrets_filter = true
+
+[sync]
+records = true

@@ -365,41 +365,9 @@ alias ll = ls -l
 alias la = ls -a
 alias lla = ls -la
 
-# 常用命令简写
-alias c = clear
-alias e = exit
-alias h = history
-
-# Git 别名
-alias g = git
-alias gs = git status
-alias ga = git add
-alias gc = git commit
-alias gp = git push
-alias gl = git pull
-alias gd = git diff
-alias gb = git branch
-alias gco = git checkout
-alias glog = git log --oneline -20
-
-# 编辑器
-alias v = nvim
-alias vi = nvim
-alias vim = nvim
-
-# scoop
-alias sup = scoop update '*' 
-
-# 美化工具替代 (需安装: scoop install bat lsd delta bottom)
-# 美化工具替代 (需安装: scoop install bat lsd delta bottom)
-alias cat = bat --style=auto
-alias ls = lsd
-alias ll = lsd -l
-alias la = lsd -a
-alias lla = lsd -la
-alias tree = lsd --tree
-alias diff = delta
-alias top = btm
+# ─── Chezmoi 跨 Shell 统一别名（源头: .chezmoidata.yaml）───
+let shell_aliases = ($nu.home-path | path join ".config" "shell" "aliases.nu")
+if ($shell_aliases | path exists) { source $shell_aliases }
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -451,11 +419,31 @@ def jcat [file: string] {
 
 $env.STARSHIP_SHELL = "nu"
 $env.PROMPT_COMMAND = { || starship prompt --cmd-duration $env.CMD_DURATION_MS }
-$env.PROMPT_COMMAND_RIGHT = { || starship prompt --right }
+# 右侧 prompt 已合并到主 prompt，省一次 starship 启动
+$env.PROMPT_COMMAND_RIGHT = ""
 $env.PROMPT_INDICATOR = ""
 $env.PROMPT_INDICATOR_VI_INSERT = ""
 $env.PROMPT_INDICATOR_VI_NORMAL = ""
 $env.PROMPT_MULTILINE_INDICATOR = "::: "
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 🌗 深浅色联动 (Windows Terminal)
+# 注意: WT 不保证设置 WT_THEME (实测 1.24 在 theme=system 下为空)，
+# 所以直接读系统深浅色 (注册表 AppsUseLightTheme)，仅当在 WT 内 (WT_SESSION) 生效。
+# 浅色模式: 切 starship 浅色配置 + OSC 10/11/12 画布色 + OSC 4 切 ANSI 调色板。
+# ═══════════════════════════════════════════════════════════════════════════════
+if ($nu.is-interactive and $env.WT_SESSION? != null) {
+    let is_light = (reg query "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize" /v AppsUseLightTheme | complete | get stdout | str contains "0x1")
+    if $is_light {
+        $env.STARSHIP_CONFIG = ($nu.home-dir | path join ".config" "starship_light.toml")
+        # 画布: 背景 / 前景 / 光标
+        print -n "\x1b]11;rgb:f6/f8/fa\x1b\\"   # 背景: 浅灰蓝
+        print -n "\x1b]10;rgb:1f/23/28\x1b\\"   # 前景: 深灰
+        print -n "\x1b]12;rgb:2f/6f/c4\x1b\\"   # 光标: 蓝
+        # ANSI 16 色调色板 (One Half Light)
+        print -n "\x1b]4;0;rgb:38/3a/42;1;rgb:e4/56/49;2;rgb:50/a1/4f;3;rgb:c1/84/01;4;rgb:01/84/bc;5;rgb:a6/26/a4;6;rgb:09/97/b3;7;rgb:fa/fa/fa;8;rgb:4f/52/5e;9;rgb:e0/6c/75;10;rgb:98/c3/79;11;rgb:d1/9a/66;12;rgb:61/af/ef;13;rgb:c6/78/dd;14;rgb:56/b6/c2;15;rgb:ff/ff/ff\x1b\\"
+    }
+}
 
 # 旧的自定义提示符（已被 Starship 替代）
 # $env.PROMPT_COMMAND = {||
@@ -474,17 +462,9 @@ $env.PROMPT_MULTILINE_INDICATOR = "::: "
 # }
 
 
-# yazi
-# 定义 yazi 函数，实现退出时自动跳转目录
-def --env yy [...args] {
-	let tmp = (mktemp -t "yazi-cwd.XXXXXX")
-	yazi ...$args --cwd-file $tmp
-	let cwd = (open $tmp)
-	if $cwd != "" and $cwd != $env.PWD {
-		cd $cwd
-	}
-	rm -f $tmp
-}
+# ─── Chezmoi 跨 Shell 统一 Yazi CWD 跳转包装 ───
+let shell_yy = ($nu.home-path | path join ".config" "shell" "yy.nu")
+if ($shell_yy | path exists) { source $shell_yy }
 
 def oo [] {
     let os = (sys host | get name)
@@ -516,3 +496,41 @@ source ~/.cache/.zoxide.nu
 # 用法: Ctrl+R 搜索历史  |  atuin stats 查看统计
 
 source ~/.cache/.atuin.nu
+
+# >>> sivtr shell integration >>>
+$env.SIVTR_TERMINAL_ID = ($env.SIVTR_TERMINAL_ID? | default $"($nu.pid)")
+if (($env.SIVTR_PTY_PROXY? | default "") != "") {
+    # The proxy's markers are the capture boundary, so nushell's own OSC 133
+    # would only add a second, unrelated set.
+    $env.config.shell_integration.osc133 = false
+    # `commandline` is only meaningful before the command runs, and `history` is
+    # not written yet when the prompt comes back, so the command is stashed here
+    # and reported below — which also keeps the metadata ahead of the `D`.
+    def --env _sivtr_pre_execution [] {
+        $env.SIVTR_COMMAND = (commandline)
+        print -n "\e]133;C\e\\"
+    }
+    def --env _sivtr_pre_prompt [] {
+        # Read and clear in one step: the stash belongs to the command that just
+        # ran, and an empty one means nothing was executed.
+        let command = ($env.SIVTR_COMMAND? | default "")
+        $env.SIVTR_COMMAND = ""
+        if ($command | is-empty) { return }
+        let code = (($env.LAST_EXIT_CODE? | default 0) | into int)
+        ^sivtr pty-proxy report --command-id (random uuid) --command $command --prompt "" --cwd $"(pwd)" --exit $code
+    }
+    $env.config.hooks.pre_execution = (($env.config.hooks.pre_execution? | default []) | append {|| _sivtr_pre_execution })
+    $env.config.hooks.pre_prompt = (($env.config.hooks.pre_prompt? | default []) | append {|| _sivtr_pre_prompt })
+}
+if $nu.is-interactive and (($env.SIVTR_PTY_PROXIED? | default "") == "") and (($env.SIVTR_NO_PTY_PROXY? | default "") == "") and (which sivtr | is-not-empty) {
+    exec sivtr pty-proxy run nu
+}
+# <<< sivtr shell integration <<<
+
+
+
+
+
+
+
+

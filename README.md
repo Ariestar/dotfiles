@@ -12,8 +12,10 @@ dotfiles/
 ├── config/zsh/       # Linux/macOS Zsh 配置
 ├── config/bash/      # Bash 集成 (追加到 ~/.bashrc)
 ├── config/git/       # 共享 Git 配置 (delta pager)
+├── config/git/attributes # Git 全局换行规则
 ├── config/nvim/      # Neovim (LazyVim)
 ├── config/yazi/      # Yazi 文件管理器
+├── config/atuin/     # Shell 历史搜索配置
 ├── config/starship.toml # Starship 配置
 ├── config/glazewm/   # GlazeWM 配置 (Windows)
 ├── config/yasb/      # YASB 状态栏 (Windows)
@@ -55,7 +57,9 @@ winget install Starship.Starship
 ```powershell
 mkdir $env:USERPROFILE\.config -ea 0
 New-Item -ItemType SymbolicLink -Path $env:USERPROFILE\.config\nushell -Target $PWD\config\nushell
+New-Item -ItemType SymbolicLink -Path $env:USERPROFILE\.config\atuin -Target $PWD\config\atuin
 New-Item -ItemType SymbolicLink -Path $env:USERPROFILE\.config\starship.toml -Target $PWD\config\starship.toml
+git config --global core.attributesFile "$env:USERPROFILE/dotfiles/config/git/attributes"
 ```
 
 #### Linux / macOS (Homebrew)

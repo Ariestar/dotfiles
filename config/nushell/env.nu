@@ -25,12 +25,26 @@ if $nu.os-info.name == 'windows' {
     $env.YAZI_FILE_ONE = 'file'
 }
 
+# Windows 系统命令路径（避免从 Scoop/Nushell 启动时丢失 System32，导致 attrib/cmd 等不可用）
+if $nu.os-info.name == 'windows' {
+    let system_paths = [
+        $"($env.SystemRoot? | default 'C:\Windows')\\System32"
+        $"($env.SystemRoot? | default 'C:\Windows')"
+        $"($env.SystemRoot? | default 'C:\Windows')\\System32\\WindowsPowerShell\\v1.0"
+    ]
+    let current_path = ($env.PATH? | default [])
+    let current_path_list = (if ($current_path | describe) == 'string' {
+        ($current_path | split row ';')
+    } else {
+        $current_path
+    })
+    $env.PATH = ($system_paths | append $current_path_list | uniq)
+}
+
 # Define DOTFILES path
 $env.DOTFILES = (
     if ("~/dotfiles" | path expand | path exists) {
         ("~/dotfiles" | path expand)
-    } else if ($nu.os-info.name == 'windows') {
-        "V:\\Coding\\dotfiles"
     } else {
         ($nu.home-dir | path join "dotfiles")
     }

@@ -1,7 +1,5 @@
 # Yazi keymap overrides — merged on top of the defaults.
 # Docs: https://yazi-rs.github.io/docs/configuration/keymap
-# Any section you define here replaces the whole default section, so this
-# file includes the full default [manager] section with our customizations.
 
 [manager]
 
@@ -44,7 +42,7 @@ keymap = [
     { on = "[", run = "tab_switch -1 --relative", desc = "Switch to the previous tab" },
     { on = "]", run = "tab_switch 1 --relative", desc = "Switch to the next tab" },
 
-    # Seeking
+    # Seeking in preview
     { on = "K", run = "seek -5", desc = "Seek up 5 units in the preview" },
     { on = "J", run = "seek 5", desc = "Seek down 5 units in the preview" },
 
@@ -87,7 +85,6 @@ run = "plugin vcs-files"
 desc = "Show Git file changes"
 
 # toggle-pane: toggle the preview pane hidden / maximized
-# (toggle-pane is a switch: pressing the same key again restores)
 [[manager.prepend_keymap]]
 on = "T"
 run = "plugin toggle-pane max-preview"

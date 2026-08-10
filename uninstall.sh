@@ -28,6 +28,7 @@ remove_link() {
 echo -e "\n${CYAN}📂 Removing configuration links...${NC}"
 
 remove_link "$HOME/.config/nushell"
+remove_link "$HOME/.config/atuin"
 remove_link "$HOME/.config/starship.toml"
 remove_link "$HOME/.config/nvim"
 remove_link "$HOME/.config/yazi"
@@ -36,6 +37,9 @@ remove_link "$HOME/.zshrc"
 # Remove git include block from ~/.gitconfig (keep user's own settings)
 if [ -f "$HOME/.gitconfig" ]; then
     sed -i '/path.*dotfiles\/config\/git\/gitconfig/d; /^\[include\]$/,+0d' "$HOME/.gitconfig" 2>/dev/null
+fi
+if [[ "$(git config --global --get core.attributesFile)" == "$HOME/dotfiles/config/git/attributes" ]]; then
+    git config --global --unset core.attributesFile
 fi
 
 remove_link "$HOME/dotfiles"
