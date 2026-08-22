@@ -73,6 +73,12 @@ Keep this file limited to durable, cross-session guidance. Current progress, tem
 - Never delete remote branches, including merged feature branches.
 - Never force-push or rewrite shared branch history.
 
+### Per-change workflow
+
+- Before any set of edits goes into commits, cut a working branch from `main` (`git checkout -b <type>/<short-topic>`). Commit directly on `main` only when the change is a one-off fix that will not become a PR.
+- Split the work into one commit per coherent unit (feature / refactor / docs / chore), never one big mixed commit, and never commit unrelated changes together.
+- Group related units that belong to the same module or feature area into one branch. When the user explicitly asks, open one draft PR per branch. A PR's title is a Conventional Commit and becomes the squash subject on merge.
+
 ## Conventional Commits
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/):
@@ -105,12 +111,14 @@ Version-bump mapping per type lives in [Version Management](#version-management)
 
 - Open or update a pull request only when the user explicitly asks.
 - Use a dedicated branch and follow any repository-specific branch naming convention. Do not perform feature work directly on the default branch.
+- When one branch depends on another unmerged branch, stack the PRs with `gh stack init <bottom> ... <top>` then `gh stack submit --auto` (draft PRs; `--open` only when the user asks for ready-for-review); each PR's base points at its dependency so diffs stay minimal until the base merges. `gh stack sync` keeps the stack in sync after upstream merges. **Prerequisites:** `gh stack` comes from the `github/gh-stack` extension — install it with `gh extension install github/gh-stack`; `gh` must be authenticated and have push permission on the remote repository; and GitHub Stacked PRs must be enabled for the repository (otherwise `gh stack submit` fails non-interactively with exit code 9). **Fallback:** push all branches, then create the PRs individually with `gh pr create --draft --base <base> --head <branch>` — bottom PR base on `main`, each successive PR base on its direct dependency branch. Omit `--draft` only when the user explicitly asks for ready-for-review PRs.
 - Before opening a pull request, inspect the working tree, commits, and complete diff against the intended base branch. Remove unrelated changes from the pull request scope.
 - Run the relevant checks before opening the pull request. Open every pull request as a draft and keep it a draft until the user explicitly asks to mark it ready for review — pushing commits or opening a non-draft pull request triggers GitHub's automated AI review, so do not trigger it before the user asks for review.
 - Follow the repository's existing pull request template. Do not replace or bypass project-specific requirements.
 - Write the pull request title in Conventional Commits style.
 - Keep the pull request body factual and concise. Include the purpose, main changes, validation actually performed, related issue when known, and any material risks or follow-up work.
 - After review feedback, address comments within scope, rerun affected checks, and summarize the resolution. Do not silently introduce unrelated changes.
+- CodeRabbit auto-review behavior follows the repository's `.coderabbit.yaml` configuration (`auto_review.enabled`, `labels`, `base_branches`, `auto_incremental_review`). A fixing commit does not guarantee a re-review — only when `auto_incremental_review` is enabled. If auto-review is paused, use `@coderabbitai resume` to resume; for a manual incremental review, use `@coderabbitai review` (do not treat `resume` as a general replacement for `auto_review.enabled: false`). Reply to each review thread: when a finding is valid, fix it and reply naming the fixing commit; when it is not applicable, reply with the reason — CodeRabbit may push back with specifics, suggest alternatives, or insist, then either fix, open a follow-up issue for valid but out-of-scope work, or hold the position. Resolve every thread before merge.
 - Do not merge, enable auto-merge, close, reopen, or change the base branch unless the user explicitly requests it.
 - Keep the remote source branch after merge.
 
@@ -123,24 +131,18 @@ How this project versions and releases changes. AI agents must follow this when 
 - Versions are `MAJOR.MINOR.PATCH` per SemVer. In the `0.x` phase: MINOR carries new user-visible features (it may include breaking changes); PATCH is reserved for backwards-compatible bug fixes and hotfixes; MAJOR stays unused until the API/config surface is stable enough to commit to `1.0.0`.
 - Pre-release suffixes (`-alpha.N`, `-beta.N`, `-rc.N`) mark unstable builds. Keep them few and converge quickly; do not let a release candidate drag on.
 
-### When to release
+### Release cadence
 
-Feature-driven first, calendar check second, hotfix as the exception:
+Single track: the release tooling opens a Release PR whenever a versionable commit (`feat`/`fix`) lands on `main`, and later `feat`/`fix` accumulate in that same PR without bumping the version again. Merging the Release PR is the release; cadence is a merge-timing decision, not a configuration one:
 
-1. A user-visible feature (new provider, command, or interaction) is merged to main → release `X.Y.0` promptly. Do not wait, hoard, or bundle unrelated work.
-2. Weekly check: review main once a week. A feature landed this week → MINOR. Fixes only → hold for the next feature batch, or release a PATCH if urgent.
-3. Hotfix: blocking bug or security issue on a released version → cut a PATCH from the last tag immediately, then merge the fix back into main.
-
-Release gate — all four must hold before tagging:
-
-- The feature is merged to main and CI is green (fmt, lint, tests, smoke, audit as applicable).
-- The changelog entry for this version exists. If the repo's release workflow requires a changelog file, a missing entry failing the build is a feature, not a bug — write it first.
-- The version is bumped in every manifest that declares it (workspace crates, packages, etc.) — never only one.
-- The tag `vX.Y.Z` is created and pushed. A tag-triggered pipeline (build, publish, release notes, installer smoke tests) handles the rest; do not produce or attach artifacts manually.
+- **PATCH (fix) — ship promptly.** When the open Release PR only contains `fix:` commits (version bumps to `0.x.y`), merge it soon after CI passes so hotfixes land without waiting on features.
+- **MINOR (feat) — batch.** When the open Release PR contains `feat:` / `feat!` commits (version bumps to `0.x.0`), hold it until enough features have piled up (rule of thumb: 3+ `feat` commits, or 2+ weeks since the last MINOR), then merge. Do not batch so long that hotfix PATCH releases pile up inside one MINOR (see Common traps).
+- Either way, re-run the release workflow (`workflow_dispatch`) to refresh the Release PR if the push event missed it.
 
 ### Branch discipline
 
 - One branch per task; merge back to main within 2–3 days. No long-lived parallel branches.
+- Branch naming: `<type>/<short-topic>` (e.g. `feat/search-index-cache`, `fix/daemon-start`), lowercased with dashes. Do not use a user's name, dates, or arbitrary numbers.
 - Delete branches and prune worktrees immediately after merging. Never leave worktree checkouts behind.
 - main must always be releasable; green CI is the merge gate. No feature work directly on main.
 
