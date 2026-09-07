@@ -111,6 +111,9 @@ create_symlink "$SCRIPT_DIR/config/yazi" "$CONFIG_DIR/yazi"
 # Zsh
 create_symlink "$SCRIPT_DIR/config/zsh/.zshrc" "$HOME/.zshrc"
 
+# Terminal font (CJK-aware monospace with Nerd Font icons)
+gsettings set org.gnome.desktop.interface monospace-font-name 'Maple Mono NF CN 12' 2>/dev/null || true
+
 # Git: include shared config from the repo (machine identity stays in ~/.gitconfig)
 if ! grep -q "path.*dotfiles/config/git/gitconfig" "$HOME/.gitconfig" 2>/dev/null; then
     printf '\n[include]\n\tpath = ~/dotfiles/config/git/gitconfig\n' >> "$HOME/.gitconfig"
