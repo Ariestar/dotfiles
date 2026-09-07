@@ -62,6 +62,8 @@ fi
 # ------------------------------------------------------------------------------
 command -v lsd &> /dev/null && alias ls='lsd' && alias ll='lsd -la' && alias la='lsd -a'
 command -v bat &> /dev/null && alias cat='bat --paging=never'
+command -v duf &> /dev/null && alias df='duf'
+command -v dust &> /dev/null && alias du='dust'
 alias dot='cd "$DOTFILES"'
 
 # ------------------------------------------------------------------------------

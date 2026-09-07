@@ -16,6 +16,12 @@ brew "bat"
 brew "yazi"
 brew "btop"
 brew "bottom"
+brew "dust"         # nicer du
+brew "duf"          # nicer df
+brew "glow"         # markdown reader in terminal
+
+# --- Terminal multiplexer ---
+brew "zellij"
 
 # --- Git & GitHub ---
 brew "git-delta"
@@ -26,6 +32,7 @@ brew "gh"
 brew "ripgrep"          # LazyVim Telescope live_grep dependency
 brew "fd"
 brew "jq"
+brew "tlrc"             # tldr client (command examples)
 
 # --- Dev runtimes & env ---
 brew "mise"
@@ -44,10 +51,6 @@ cask "cc-switch"
 cask "codex"
 
 # --- Optional: uncomment to install ---
-# brew "tlrc"           # tldr client (command examples)
-# brew "glow"           # markdown reader in terminal
-# brew "duf"            # nicer df
-# brew "dust"           # nicer du
 # brew "hyperfine"      # command benchmarking
 
 # GUI apps live in flatpak, machine-specific (not portable to macOS):
