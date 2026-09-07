@@ -71,6 +71,7 @@ fi
 # ------------------------------------------------------------------------------
 
 TOOLS=(
+    "zsh"
     "nushell"
     "starship"
     "zoxide"
@@ -138,7 +139,34 @@ create_symlink "$SCRIPT_DIR/config/yazi" "$CONFIG_DIR/yazi"
 create_symlink "$SCRIPT_DIR/config/zsh/.zshrc" "$HOME/.zshrc"
 
 # ------------------------------------------------------------------------------
-# 4. Final Setup (Nushell Caches)
+# 4. Zsh as Login Shell (Linux only, optional)
+# ------------------------------------------------------------------------------
+
+if [[ "$(uname)" == "Linux" ]] && command -v zsh &> /dev/null; then
+    ZSH_BIN="$(command -v zsh)"
+    CURRENT_SHELL="$(getent passwd "$USER" | cut -d: -f7)"
+
+    if [ "$CURRENT_SHELL" != "$ZSH_BIN" ]; then
+        echo -e "\n${CYAN}🐚 Setting zsh as login shell...${NC}"
+
+        # Register in /etc/shells so chsh accepts it
+        if ! grep -qx "$ZSH_BIN" /etc/shells; then
+            echo -e "${YELLOW}Adding $ZSH_BIN to /etc/shells (requires sudo)...${NC}"
+            echo "$ZSH_BIN" | sudo tee -a /etc/shells > /dev/null
+        fi
+
+        if chsh -s "$ZSH_BIN"; then
+            echo -e "${GREEN}✅ Login shell set to $ZSH_BIN (applies on next login)${NC}"
+        else
+            echo -e "${RED}⚠️  chsh failed. Set it manually: chsh -s $ZSH_BIN${NC}"
+        fi
+    else
+        echo -e "\n${GREEN}✅ Login shell is already zsh${NC}"
+    fi
+fi
+
+# ------------------------------------------------------------------------------
+# 5. Final Setup (Nushell Caches)
 # ------------------------------------------------------------------------------
 
 echo -e "\n${CYAN}⚙️  Generating Nu cache files...${NC}"
