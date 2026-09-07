@@ -138,6 +138,14 @@ create_symlink "$SCRIPT_DIR/config/yazi" "$CONFIG_DIR/yazi"
 # Zsh
 create_symlink "$SCRIPT_DIR/config/zsh/.zshrc" "$HOME/.zshrc"
 
+# Git: include shared config from the repo (machine identity stays in ~/.gitconfig)
+if ! grep -q "path.*dotfiles/config/git/gitconfig" "$HOME/.gitconfig" 2>/dev/null; then
+    printf '\n[include]\n\tpath = ~/dotfiles/config/git/gitconfig\n' >> "$HOME/.gitconfig"
+    echo -e "${CYAN}🔗 ~/.gitconfig now includes the dotfiles git config${NC}"
+else
+    echo -e "${GREEN}✅ ~/.gitconfig already includes the dotfiles git config${NC}"
+fi
+
 # ------------------------------------------------------------------------------
 # 4. Zsh as Login Shell (Linux only, optional)
 # ------------------------------------------------------------------------------
