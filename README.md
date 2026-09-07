@@ -7,6 +7,7 @@ Linux/macOS 默认终端组合为 Ptyxis + Zsh + Starship；Windows 为 WezTerm 
 
 ```text
 dotfiles/
+├── Brewfile          # Homebrew 包清单 (brew bundle)
 ├── config/nushell/   # Nushell 配置
 ├── config/zsh/       # Linux/macOS Zsh 配置
 ├── config/bash/      # Bash 集成 (追加到 ~/.bashrc)
@@ -66,7 +67,7 @@ cd dotfiles
 chmod +x install.sh
 ./install.sh
 ```
-> **注意**: 脚本会自动检测并安装 **Homebrew**，然后通过 Brew 安装所有依赖 (Zsh, Nushell, Starship, Atuin, etc.) 并建立软链接。
+> **注意**: 脚本会自动检测并安装 **Homebrew**，然后运行 `brew bundle` 安装 [Brewfile](Brewfile) 中声明的所有依赖 (Zsh, Nushell, Starship, Atuin, etc.) 并建立软链接。也可以单独执行 `brew bundle --file=~/dotfiles/Brewfile`。
 
 
 > **注意**: 脚本会将 `~/.zshrc` 链接到仓库中的 `config/zsh/.zshrc`，将共享 Git 配置 include 到 `~/.gitconfig`，并建立 `~/dotfiles` 的软链接以确保路径一致性。Linux 上还会把 zsh 注册到 `/etc/shells` 并设为登录 shell。

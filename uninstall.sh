@@ -47,26 +47,8 @@ echo -e "(nushell, starship, zoxide, atuin, bat, lsd, etc.)"
 read -r -p "Uninstall packages? [y/N] " response
 
 if [[ "$response" =~ ^[yY]$ ]]; then
-    TOOLS=(
-        "zsh"
-        "nushell"
-        "starship"
-        "zoxide"
-        "atuin"
-        "bat"
-        "lsd"
-        "git-delta"
-        "bottom"
-        "fzf"
-        "yazi"
-        "neovim"
-        "font-caskaydia-cove-nerd-font"
-    )
-    
-    echo -e "${YELLOW}Uninstalling tools...${NC}"
-    for tool in "${TOOLS[@]}"; do
-        brew uninstall "$tool" || true
-    done
+    echo -e "${YELLOW}Uninstalling tools from Brewfile...${NC}"
+    brew bundle --force --cleanup --file="$SCRIPT_DIR/Brewfile" || true
     
     # Cleanup caches
     rm -f "$HOME/.cache/.zoxide.nu"

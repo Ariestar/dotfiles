@@ -70,41 +70,14 @@ fi
 # 2. Install Packages via Homebrew
 # ------------------------------------------------------------------------------
 
-TOOLS=(
-    "zsh"
-    "nushell"
-    "starship"
-    "zoxide"
-    "atuin"
-    "bat"
-    "lsd"
-    "git-delta"
-    "bottom"
-    "fzf"
-    "yazi"
-    "neovim"
-    "font-caskaydia-cove-nerd-font"
-)
-
-echo -e "\n${CYAN}📦 Installing dependencies with Homebrew...${NC}"
+echo -e "\n${CYAN}📦 Installing dependencies with Homebrew Bundle...${NC}"
 
 # Update brew first
 echo -e "Running brew update..."
 brew update
 
-for tool in "${TOOLS[@]}"; do
-    if brew list "$tool" &>/dev/null; then
-        echo -e "${GREEN}✅ $tool already installed${NC}"
-    else
-        echo -e "${YELLOW}📥 Installing $tool...${NC}"
-        # Nerd font might need cask on macOS, generic install usually works or taps
-        if [[ "$tool" == "font-caskaydia-cove-nerd-font" ]]; then
-             brew list --cask "$tool" &>/dev/null || brew install --cask "$tool" || echo -e "${RED}⚠️  Font install skipped (Linux/No Cask support potentially)${NC}"
-        else
-             brew install "$tool"
-        fi
-    fi
-done
+# Install everything declared in the Brewfile (skips already-installed)
+brew bundle --file="$SCRIPT_DIR/Brewfile"
 
 # ------------------------------------------------------------------------------
 # 3. Link Dotfiles
