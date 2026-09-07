@@ -33,6 +33,7 @@ brew "ripgrep"          # LazyVim Telescope live_grep dependency
 brew "fd"
 brew "jq"
 brew "tlrc"             # tldr client (command examples)
+brew "unar"             # archive extractor; lsar needed by yazi lsar plugin
 
 # --- Dev runtimes & env ---
 brew "mise"

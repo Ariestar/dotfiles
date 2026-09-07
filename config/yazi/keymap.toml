@@ -59,3 +59,41 @@ keymap = [
     { on = "Q", run = "quit --no-cwd-file", desc = "Exit without cwd following" },
     { on = "<C-c>", run = "quit", desc = "Exit the process" },
 ]
+
+# --- Plugin keymaps (prepend: added on top of the defaults above) ---
+
+# smart-enter: l enters directories, opens files
+[[manager.prepend_keymap]]
+on = "l"
+run = "plugin smart-enter"
+desc = "Enter the child directory, or open the file"
+
+# chmod: batch permission changes
+[[manager.prepend_keymap]]
+on = ["c", "m"]
+run = "plugin chmod"
+desc = "Chmod on selected files"
+
+# jump-to-char: quick cursor jump within the pane
+[[manager.prepend_keymap]]
+on = "f"
+run = "plugin jump-to-char"
+desc = "Jump to char"
+
+# vcs-files: browse git-changed files only
+[[manager.prepend_keymap]]
+on = ["g", "c"]
+run = "plugin vcs-files"
+desc = "Show Git file changes"
+
+# toggle-pane: toggle the preview pane hidden / maximized
+# (toggle-pane is a switch: pressing the same key again restores)
+[[manager.prepend_keymap]]
+on = "T"
+run = "plugin toggle-pane max-preview"
+desc = "Maximize or restore the preview pane"
+
+[[manager.prepend_keymap]]
+on = "M"
+run = "plugin toggle-pane min-preview"
+desc = "Show or hide the preview pane"
