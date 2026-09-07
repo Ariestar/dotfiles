@@ -28,11 +28,16 @@ remove_link() {
 echo -e "\n${CYAN}📂 Removing configuration links...${NC}"
 
 remove_link "$HOME/.config/nushell"
-remove_link "$HOME/.config/wezterm"
 remove_link "$HOME/.config/starship.toml"
 remove_link "$HOME/.config/nvim"
 remove_link "$HOME/.config/yazi"
 remove_link "$HOME/.zshrc"
+
+# Remove git include block from ~/.gitconfig (keep user's own settings)
+if [ -f "$HOME/.gitconfig" ]; then
+    sed -i '/path.*dotfiles\/config\/git\/gitconfig/d; /^\[include\]$/,+0d' "$HOME/.gitconfig" 2>/dev/null
+fi
+
 remove_link "$HOME/dotfiles"
 
 # 2. Uninstall Packages (Interactive)
@@ -43,6 +48,7 @@ read -r -p "Uninstall packages? [y/N] " response
 
 if [[ "$response" =~ ^[yY]$ ]]; then
     TOOLS=(
+        "zsh"
         "nushell"
         "starship"
         "zoxide"
