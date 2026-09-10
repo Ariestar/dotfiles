@@ -18,9 +18,11 @@ $env.VISUAL = "nvim"
 # 语言设置
 $env.LANG = "en_US.UTF-8"
 
-# 使用 Git 附带的 file.exe (支持 -L 参数) - Windows Only
+# YAZI 文件类型识别用的 file 命令（Linux 用系统 file，Windows 用 Git 附带的 file.exe）
 if $nu.os-info.name == 'windows' {
     $env.YAZI_FILE_ONE = 'D:\Workspace\Apps\Scoop\apps\git\current\usr\bin\file.exe'
+} else {
+    $env.YAZI_FILE_ONE = 'file'
 }
 
 # Define DOTFILES path

@@ -19,6 +19,9 @@ fi
 
 # atuin (smarter history, Ctrl-R)
 if command -v atuin &> /dev/null; then
+    # Bash 5.3's PS0 hook conflicts with Ubuntu VTE/systemd PS0 integration
+    # and can leak __bp_invoke_preexec_from_ps0 into terminal output.
+    export ATUIN_NO_BUILTIN_PREEXEC=1
     eval "$(atuin init bash)"
 fi
 

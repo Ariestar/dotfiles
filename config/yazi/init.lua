@@ -4,8 +4,8 @@
 -- Git status signs next to files
 require("git"):setup()
 
--- Rounded full borders around panes
-require("full-border"):setup { type = ui.Border.ROUNDED }
+-- Full borders around panes (square corners, no rounding)
+require("full-border"):setup { type = ui.Border.PLAIN }
 
 -- Enter directories with l / <Enter>, open files with o
 require("smart-enter"):setup {

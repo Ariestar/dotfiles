@@ -36,9 +36,8 @@ $env.config = {
         partial: true                     # 部分匹配
         algorithm: "fuzzy"                # 模糊匹配算法
         external: {
-            enable: true                  # 启用外部命令补全
+            enable: true                  # 启用外部命令补全（nushell 内置引擎）
             max_results: 100
-            completer: null
         }
         use_ls_colors: true               # 使用 LS_COLORS 着色
     }
