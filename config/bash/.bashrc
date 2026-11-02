@@ -14,11 +14,6 @@ for _f in ~/.config/shell/*.sh; do
 done
 unset _f
 
-# Atuin（仅在基于 GNU Readline 的 Git Bash 下加载；brush 使用 Rust Reedline，原生自带历史搜索与提示）
-if [[ "$0" != *brush* ]] && command -v atuin >/dev/null 2>&1; then
-  eval "$(command atuin init bash)"
-fi
-
 # >>> sivtr shell integration >>>
 export SIVTR_TERMINAL_ID="${SIVTR_TERMINAL_ID:-$$}"
 __sivtr_precmd() {
@@ -72,8 +67,5 @@ if [[ -n "${SIVTR_PTY_PROXY:-}" ]]; then
     eval "__sivtr_previous_debug_action=${__sivtr_previous_debug}"
   fi
   trap '__sivtr_preexec' DEBUG
-fi
-if [[ "$0" != *brush* ]] && [[ -z "${SIVTR_PTY_PROXIED:-}" ]] && [[ $- == *i* ]] && [[ -z "${SIVTR_NO_PTY_PROXY:-}" ]] && command -v sivtr >/dev/null 2>&1; then
-  exec sivtr pty-proxy run bash
 fi
 # <<< sivtr shell integration <<<

@@ -7,13 +7,7 @@
 
 # pwd based on the value of _ZO_RESOLVE_SYMLINKS.
 function __zoxide_pwd() {
-    if [[ "$0" == *brush* ]]; then
-        \builtin pwd -L
-    elif command -v cygpath >/dev/null 2>&1; then
-        \command cygpath -w "$(\builtin pwd -L)"
-    else
-        \builtin pwd -L
-    fi
+    \builtin pwd -L
 }
 
 # cd + custom logic based on the value of _ZO_ECHO.

@@ -40,9 +40,6 @@ mise() {
 _mise_hook() {
 	local previous_exit_status=$?
 	eval "$(mise hook-env ${__MISE_FLAGS[@]+"${__MISE_FLAGS[@]}"} --shell-pid $$ -s bash "$@")"
-	if [ -x /usr/bin/cygpath ] && [[ "$PATH" == *";"* ]]; then
-		PATH="$(/usr/bin/cygpath -u -p "$PATH")"
-	fi
 	return $previous_exit_status
 }
 
