@@ -17,6 +17,7 @@ VISUAL = "nvim"
 PAGER = "bat"
 DOTFILES = "D:\\Coding\\dotfiles"
 SHELL = "D:\\Workspace\\Apps\\Scoop\\apps\\rustup\\current\\.cargo\\bin\\brush.exe"
+STARSHIP_USER = "Ariestar"
 
 [tasks."df:apply"]
 description = "应用并同步 dotfiles 配置"

@@ -353,18 +353,6 @@ $env.config = {
 # 📁 常用别名
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# 目录导航
-alias .. = cd ..
-alias ... = cd ../..
-alias .... = cd ../../..
-alias ~ = cd ~
-alias dot = cd $env.DOTFILES
-
-# ls 增强
-alias ll = ls -l
-alias la = ls -a
-alias lla = ls -la
-
 # ─── Chezmoi 跨 Shell 统一别名（源头: .chezmoidata.yaml）───
 let shell_aliases = ($nu.home-path | path join ".config" "shell" "aliases.nu")
 if ($shell_aliases | path exists) { source $shell_aliases }

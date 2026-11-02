@@ -7,6 +7,10 @@ aliases:
   # Navigation & Quick Jumps
   c: "clear"
   dot: "cd D:/Coding/dotfiles"
+  "~": "cd ~"
+  "..": "cd .."
+  "...": "cd ../.."
+  "....": "cd ../../.."
 
   # Modern CLI Replacements
   cat: "bat"
@@ -21,6 +25,9 @@ aliases:
   v: "nvim"
   vi: "nvim"
   vim: "nvim"
+
+  # Package Management
+  sup: 'scoop update "*"'
 
   # Git Shortcuts
   g: "git"

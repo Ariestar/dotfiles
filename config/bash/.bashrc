@@ -5,15 +5,8 @@ if [ -z "$TERM" ] || [ "$TERM" = "dumb" ]; then
   export TERM="xterm-256color"
 fi
 
-export DOTFILES="${DOTFILES:-$HOME/dotfiles}"
-export STARSHIP_USER="${STARSHIP_USER:-Ariestar}"
 [ -d "$HOME/.local/bin" ] && export PATH="$HOME/.local/bin:$PATH"
 [ -d "$HOME/.cargo/bin" ] && export PATH="$HOME/.cargo/bin:$PATH"
-
-# Navigation
-alias ..='cd ..'
-alias ...='cd ../..'
-alias ....='cd ../../..'
 
 # ─── Chezmoi 跨 Shell 统一别名、补全与提示符集成（纯静态无管道加载）───
 for _f in ~/.config/shell/*.sh; do
