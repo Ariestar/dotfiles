@@ -88,6 +88,11 @@ if (Get-Command mise -ErrorAction SilentlyContinue) {
     mise activate pwsh | Out-String | Invoke-Expression
 }
 
+# ═══ carapace 跨 Shell 统一富文本智能补全 ═══
+if (Get-Command carapace -ErrorAction SilentlyContinue) {
+    carapace _carapace powershell | Out-String | Invoke-Expression
+}
+
 # ═══ Chezmoi 跨 Shell 统一别名与包装函数（源头: .chezmoidata.yaml）═══
 $shellModulesDir = Join-Path $HOME '.config\shell'
 if (Test-Path $shellModulesDir) {

@@ -48,6 +48,9 @@ fi
 # mise 跨 Shell 统一环境与任务
 command -v mise >/dev/null 2>&1 && eval "$(command mise activate bash | tr -d '\r' | sed 's/export -a/declare -a/')"
 
+# carapace 跨 Shell 统一富文本智能补全
+command -v carapace >/dev/null 2>&1 && eval "$(command carapace _carapace bash | tr -d '\r')"
+
 # >>> sivtr shell integration >>>
 export SIVTR_TERMINAL_ID="${SIVTR_TERMINAL_ID:-$$}"
 __sivtr_precmd() {
