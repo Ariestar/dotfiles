@@ -1,5 +1,11 @@
 # ~/.bashrc managed by dotfiles
 # Shared Bash/Brush configuration for Windows Git Bash, brush, and bash.
+
+# 确保在 Windows Terminal / 原生控制台下具备现代终端能力，防止 Starship 和 Reedline 判定为 dumb 终端而禁用提示符与行输入
+if [ -z "$TERM" ] || [ "$TERM" = "dumb" ]; then
+  export TERM="xterm-256color"
+fi
+
 export DOTFILES="${DOTFILES:-$HOME/dotfiles}"
 # Prefer local bin paths when they exist.
 # Keep this POSIX-simple so both bash and brush can parse it.
