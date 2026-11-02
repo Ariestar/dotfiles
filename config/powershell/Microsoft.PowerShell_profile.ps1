@@ -6,7 +6,7 @@
 # ==============================================================================
 
 # ═══ 基础环境 ═══
-$env:DOTFILES = Join-Path $HOME 'dotfiles'
+if (-not $env:DOTFILES) { $env:DOTFILES = Join-Path $HOME 'dotfiles' }
 
 # UTF-8 输入输出（避免中文乱码）
 $OutputEncoding = [Console]::OutputEncoding = [Console]::InputEncoding = [System.Text.UTF8Encoding]::new()
@@ -70,10 +70,6 @@ if ($env:DOTFILES_ENABLE_ATUIN -eq 'true' -and (Get-Command atuin -ErrorAction S
     $WarningPreference = 'SilentlyContinue'
     Invoke-Expression (atuin init powershell | Out-String)
     $WarningPreference = $oldWarn
-}
-# posh-git: git 状态提示（需 Install-Module posh-git）
-if ($env:DOTFILES_ENABLE_POSH_GIT -eq 'true') {
-    Import-Module posh-git -ErrorAction SilentlyContinue
 }
 # PSFzf: Ctrl+t 选文件 / Ctrl+r 搜历史（需 Install-Module PSFzf）
 if ($env:DOTFILES_ENABLE_PSFZF -eq 'true') {

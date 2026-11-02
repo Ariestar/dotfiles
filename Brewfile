@@ -48,7 +48,6 @@ brew "herdr"
 
 # --- Fonts & apps (cask) ---
 cask "font-maple-mono-nf-cn"  # terminal font: CJK + Nerd Font icons, 2:1 monospaced
-cask "cc-switch"
 cask "codex"
 
 # --- Optional: uncomment to install ---
