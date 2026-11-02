@@ -1,0 +1,44 @@
+# ==============================================================================
+# Unified Dotfiles Aliases (Single Source of Truth)
+# Managed by Chezmoi - Used across Bash, Brush, PowerShell, and Nushell.
+# ==============================================================================
+
+aliases:
+  # Navigation & Quick Jumps
+  c: "clear"
+  dot: "cd D:/Coding/dotfiles"
+
+  # Modern CLI Replacements
+  cat: "bat"
+  ls: "lsd"
+  ll: "lsd -l"
+  la: "lsd -a"
+  lla: "lsd -la"
+  tree: "lsd --tree"
+  top: "btm"
+  diff: "delta"
+  f: "fzf"
+  v: "nvim"
+  vi: "nvim"
+  vim: "nvim"
+
+  # Git Shortcuts
+  g: "git"
+  gs: "git status"
+  ga: "git add"
+  gc: "git commit"
+  gp: "git push"
+  gl: "git pull"
+  gd: "git diff"
+  gb: "git branch"
+  gco: "git checkout"
+  glog: "git log --oneline --graph --decorate -15"
+
+  # Chezmoi
+  cm: "chezmoi"
+
+  # AI Agents & Magpie
+  cc: "claude"
+  cx: "codex"
+  gk: "grok"
+  mp: "magpie"

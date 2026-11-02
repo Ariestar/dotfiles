@@ -1,0 +1,31 @@
+# ==============================================================================
+# mise configuration (dotfiles-managed)
+# Docs: https://mise.jdx.dev/configuration.html
+# ==============================================================================
+
+[settings]
+# 纯净现代模式：坚决不保留对旧版 .nvmrc / .node-version 等历史兼容垫片的兼容
+legacy_version_file = false
+experimental = true
+# 禁用缺少命令时的卡顿自动安装提示
+not_found_auto_install = false
+
+[env]
+# 跨 Shell 统一全局环境变量（所有 Shell 启动自动继承）
+EDITOR = "nvim"
+VISUAL = "nvim"
+PAGER = "bat"
+DOTFILES = "D:\\Coding\\dotfiles"
+SHELL = "D:\\Workspace\\Apps\\Scoop\\apps\\rustup\\current\\.cargo\\bin\\brush.exe"
+
+[tasks."df:apply"]
+description = "应用并同步 dotfiles 配置"
+run = "chezmoi apply"
+
+[tasks."df:status"]
+description = "查看 dotfiles 仓库变更状态"
+run = "chezmoi status"
+
+[tasks."df:edit"]
+description = "快速在 Neovim 中编辑 dotfiles"
+run = "nvim D:\\Coding\\dotfiles"

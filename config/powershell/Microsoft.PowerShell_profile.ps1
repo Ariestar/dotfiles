@@ -95,48 +95,6 @@ if (Test-Path $shellModulesDir) {
 }
 function reload { . $PROFILE }
 
-# ═══ sivtr shell integration（原 Documents 配置原样保留）═══
-$env:SIVTR_TERMINAL_ID = "$PID"
-if (-not $Global:_sivtr_prompt_wrapped) {
-    $Global:_sivtr_orig_prompt = $function:prompt
-    function Global:prompt {
-        $rendered = if ($Global:_sivtr_orig_prompt) {
-            & $Global:_sivtr_orig_prompt
-        } else {
-            "PS $($executionContext.SessionState.Path.CurrentLocation)> "
-        }
-        try {
-            $last = Get-History -Count 1 -ErrorAction SilentlyContinue
-            if ($Global:_sivtr_next_command_cwd) {
-                $env:SIVTR_COMMAND_CWD = [string]$Global:_sivtr_next_command_cwd
-            } else {
-                Remove-Item Env:SIVTR_COMMAND_CWD -ErrorAction SilentlyContinue
-            }
-            if ($last) {
-                $env:SIVTR_LAST_COMMAND = [string]$last.CommandLine
-                $env:SIVTR_LAST_COMMAND_ID = [string]$last.Id
-                $env:SIVTR_COMMAND_ENDED_AT = $last.EndExecutionTime.ToUniversalTime().ToString("o")
-                if ($last.Duration) {
-                    $env:SIVTR_COMMAND_DURATION_MS = [string][int64]$last.Duration.TotalMilliseconds
-                } else {
-                    Remove-Item Env:SIVTR_COMMAND_DURATION_MS -ErrorAction SilentlyContinue
-                }
-            }
-            if ($null -ne $LASTEXITCODE) {
-                $env:SIVTR_LAST_EXIT_CODE = [string]$LASTEXITCODE
-            } else {
-                Remove-Item Env:SIVTR_LAST_EXIT_CODE -ErrorAction SilentlyContinue
-            }
-            $env:SIVTR_LAST_PROMPT = [string]$rendered
-            sivtr flush
-            $Global:_sivtr_next_command_cwd = [string](Get-Location)
-        } catch {}
-        $rendered
-    }
-    $Global:_sivtr_prompt_wrapped = $true
-}
-# <<< sivtr shell integration <<<
-
 # >>> sivtr shell integration >>>
 if (-not $env:SIVTR_TERMINAL_ID) { $env:SIVTR_TERMINAL_ID = "$PID" }
 if (-not $Global:_sivtr_prompt_wrapped) {

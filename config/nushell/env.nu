@@ -25,12 +25,15 @@ if $nu.os-info.name == 'windows' {
     $env.YAZI_FILE_ONE = 'file'
 }
 
-# Windows 系统命令路径（避免从 Scoop/Nushell 启动时丢失 System32，导致 attrib/cmd 等不可用）
+# Windows 系统命令路径及 Scoop 核心路径（避免子进程或终端未刷新环境变量时丢失 System32 / Starship 等）
 if $nu.os-info.name == 'windows' {
-    let system_paths = [
+    let scoop_root = ($env.SCOOP? | default 'D:\Workspace\Apps\Scoop')
+    let base_paths = [
         $"($env.SystemRoot? | default 'C:\Windows')\\System32"
         $"($env.SystemRoot? | default 'C:\Windows')"
         $"($env.SystemRoot? | default 'C:\Windows')\\System32\\WindowsPowerShell\\v1.0"
+        $"($scoop_root)\\shims"
+        $"($scoop_root)\\apps\\starship\\current"
     ]
     let current_path = ($env.PATH? | default [])
     let current_path_list = (if ($current_path | describe) == 'string' {
@@ -38,7 +41,7 @@ if $nu.os-info.name == 'windows' {
     } else {
         $current_path
     })
-    $env.PATH = ($system_paths | append $current_path_list | uniq)
+    $env.PATH = ($base_paths | append $current_path_list | uniq)
 }
 
 # Define DOTFILES path

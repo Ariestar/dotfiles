@@ -88,3 +88,4 @@ __pycache__/
 
 # Node modules (if any tooling exists)
 node_modules/
+.playwright-mcp/
