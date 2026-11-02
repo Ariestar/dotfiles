@@ -354,8 +354,7 @@ $env.config = {
 # ═══════════════════════════════════════════════════════════════════════════════
 
 # ─── Chezmoi 跨 Shell 统一别名（源头: .chezmoidata.yaml）───
-let shell_aliases = ($nu.home-path | path join ".config" "shell" "aliases.nu")
-if ($shell_aliases | path exists) { source $shell_aliases }
+source ~/.config/shell/aliases.nu
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -451,8 +450,7 @@ if ($nu.is-interactive and $env.WT_SESSION? != null) {
 
 
 # ─── Chezmoi 跨 Shell 统一 Yazi CWD 跳转包装 ───
-let shell_yy = ($nu.home-path | path join ".config" "shell" "yy.nu")
-if ($shell_yy | path exists) { source $shell_yy }
+source ~/.config/shell/yy.nu
 
 def oo [] {
     let os = (sys host | get name)

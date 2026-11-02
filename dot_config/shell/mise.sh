@@ -40,6 +40,9 @@ mise() {
 _mise_hook() {
 	local previous_exit_status=$?
 	eval "$(mise hook-env ${__MISE_FLAGS[@]+"${__MISE_FLAGS[@]}"} --shell-pid $$ -s bash "$@")"
+	if [ -x /usr/bin/cygpath ] && [[ "$PATH" == *";"* ]]; then
+		PATH="$(/usr/bin/cygpath -u -p "$PATH")"
+	fi
 	return $previous_exit_status
 }
 
@@ -55,14 +58,14 @@ if [ "$__MISE_HOOK_ENABLED" = "1" ]; then
 			unset __MISE_BASH_SKIP_FIRST_PROMPT
 			return $previous_exit_status
 		fi
-		eval "$(mise hook-env ${__MISE_FLAGS[@]+"${__MISE_FLAGS[@]}"} --shell-pid $$ -s bash --reason precmd)"
+		_mise_hook --reason precmd
 		return $previous_exit_status
 	}
 
 	_mise_hook_chpwd() {
 		local previous_exit_status=$?
 		__MISE_BASH_CHPWD_RAN=1
-		eval "$(mise hook-env ${__MISE_FLAGS[@]+"${__MISE_FLAGS[@]}"} --shell-pid $$ -s bash --reason chpwd)"
+		_mise_hook --reason chpwd
 		return $previous_exit_status
 	}
 
