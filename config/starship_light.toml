@@ -31,7 +31,7 @@ $character"""
 right_format = "$memory_usage"
 
 add_newline = true
-command_timeout = 500
+command_timeout = 1000
 scan_timeout = 30
 
 # ─────────────────────────────────────────────
@@ -42,6 +42,7 @@ description = "Git user.name"
 command = "git config user.name"
 when = true
 shell = ["cmd.exe", "/c"]
+ignore_timeout = true
 style = "bold mauve"
 format = "[$output]($style) "
 

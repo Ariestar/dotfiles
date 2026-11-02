@@ -31,8 +31,8 @@ right_format = "$memory_usage"
 # 扫描超时
 scan_timeout = 10
 
-# 命令超时
-command_timeout = 500
+# 命令超时（Windows 下进程派生开销大，设为 1000ms 避免超时警告）
+command_timeout = 1000
 
 # 在新行添加空行
 add_newline = false
@@ -43,6 +43,7 @@ description = "Git user.name"
 command = "git config user.name"
 when = true
 shell = ["cmd.exe", "/c"]
+ignore_timeout = true
 style = "bold mauve"
 format = "[$output]($style) "
 
