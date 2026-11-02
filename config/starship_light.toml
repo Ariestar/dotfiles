@@ -11,7 +11,7 @@ palette = "catppuccin_latte"
 # 整体格式
 # ─────────────────────────────────────────────
 format = """
-${custom.gituser}\
+${env_var.STARSHIP_USER}\
 $directory\
 $git_branch\
 $git_status\
@@ -31,20 +31,18 @@ $character"""
 right_format = "$memory_usage"
 
 add_newline = true
-command_timeout = 1000
+command_timeout = 500
 scan_timeout = 30
 
 # ─────────────────────────────────────────────
-# Git 作者：从 git config 读取，仅在 git 仓库内显示
+# 用户标识：纯内存读取环境变量，默认回退 Ariestar，杜绝 Windows 派生子进程卡死
 # ─────────────────────────────────────────────
-[custom.gituser]
-description = "Git user.name"
-command = "git config user.name"
-when = true
-shell = ["cmd.exe", "/c"]
-ignore_timeout = true
+[env_var.STARSHIP_USER]
+variable = "STARSHIP_USER"
+default = "Ariestar"
 style = "bold mauve"
-format = "[$output]($style) "
+format = "[$env_value]($style) "
+disabled = false
 
 # 关掉系统 username，避免和 gituser 重复
 [username]

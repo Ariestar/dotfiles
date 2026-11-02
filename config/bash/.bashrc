@@ -6,6 +6,7 @@ if [ -z "$TERM" ] || [ "$TERM" = "dumb" ]; then
 fi
 
 export DOTFILES="${DOTFILES:-$HOME/dotfiles}"
+export STARSHIP_USER="${STARSHIP_USER:-Ariestar}"
 [ -d "$HOME/.local/bin" ] && export PATH="$HOME/.local/bin:$PATH"
 [ -d "$HOME/.cargo/bin" ] && export PATH="$HOME/.cargo/bin:$PATH"
 

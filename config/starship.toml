@@ -6,9 +6,9 @@
 
 palette = "catppuccin_mocha"
 
-# 整体格式（custom 模块必须用 ${} 包裹，否则会被拆成字面量）
+# 整体格式
 format = """
-${custom.gituser}\
+${env_var.STARSHIP_USER}\
 $directory\
 $git_branch\
 $git_status\
@@ -31,21 +31,19 @@ right_format = "$memory_usage"
 # 扫描超时
 scan_timeout = 10
 
-# 命令超时（Windows 下进程派生开销大，设为 1000ms 避免超时警告）
-command_timeout = 1000
+# 命令超时
+command_timeout = 500
 
 # 在新行添加空行
 add_newline = false
 
-# Git 作者：从 git config 读取，仅在 git 仓库内显示
-[custom.gituser]
-description = "Git user.name"
-command = "git config user.name"
-when = true
-shell = ["cmd.exe", "/c"]
-ignore_timeout = true
+# 用户标识：纯内存读取环境变量，默认回退 Ariestar，杜绝 Windows 派生子进程卡死
+[env_var.STARSHIP_USER]
+variable = "STARSHIP_USER"
+default = "Ariestar"
 style = "bold mauve"
-format = "[$output]($style) "
+format = "[$env_value]($style) "
+disabled = false
 
 # 关掉系统 username，避免和 gituser 重复
 [username]
