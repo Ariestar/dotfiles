@@ -353,10 +353,13 @@ $env.config = {
 # 📁 常用别名
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# ─── Chezmoi 跨 Shell 统一别名与补全（源头: .chezmoidata.yaml / dot_config/shell/）───
+# ─── Chezmoi 跨 Shell 统一模块（别名、补全、OSC7、跳转、历史）───
 source ~/.config/shell/aliases.nu
 source ~/.config/shell/carapace.nu
 source ~/.config/shell/osc7.nu
+source ~/.config/shell/yy.nu
+source ~/.config/shell/zoxide.nu
+source ~/.config/shell/atuin.nu
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -451,9 +454,6 @@ if ($nu.is-interactive and $env.WT_SESSION? != null) {
 # }
 
 
-# ─── Chezmoi 跨 Shell 统一 Yazi CWD 跳转包装 ───
-source ~/.config/shell/yy.nu
-
 def oo [] {
     let os = (sys host | get name)
     if $os == "Windows" {
@@ -464,56 +464,6 @@ def oo [] {
         xdg-open .
     }
 }
-
-# ═══════════════════════════════════════════════════════════════════════════════
-# 🚀 启动时执行
-# ═══════════════════════════════════════════════════════════════════════════════
-
-# ═══════════════════════════════════════════════════════════════════════════════
-# 🚀 Zoxide 智能目录跳转
-# ═══════════════════════════════════════════════════════════════════════════════
-# 用法: z <目录关键词>  |  zi <交互式选择>
-
-source ~/.cache/.zoxide.nu
-
-# ═══════════════════════════════════════════════════════════════════════════════
-# 📜 Atuin 历史记录管理
-# ═══════════════════════════════════════════════════════════════════════════════
-# 安装: scoop install atuin
-# 初始化: atuin init nu | save -f ~/.cache/.atuin.nu
-# 用法: Ctrl+R 搜索历史  |  atuin stats 查看统计
-
-source ~/.cache/.atuin.nu
-
-# >>> sivtr shell integration >>>
-$env.SIVTR_TERMINAL_ID = ($env.SIVTR_TERMINAL_ID? | default $"($nu.pid)")
-if (($env.SIVTR_PTY_PROXY? | default "") != "") {
-    # The proxy's markers are the capture boundary, so nushell's own OSC 133
-    # would only add a second, unrelated set.
-    $env.config.shell_integration.osc133 = false
-    # `commandline` is only meaningful before the command runs, and `history` is
-    # not written yet when the prompt comes back, so the command is stashed here
-    # and reported below — which also keeps the metadata ahead of the `D`.
-    def --env _sivtr_pre_execution [] {
-        $env.SIVTR_COMMAND = (commandline)
-        print -n "\e]133;C\e\\"
-    }
-    def --env _sivtr_pre_prompt [] {
-        # Read and clear in one step: the stash belongs to the command that just
-        # ran, and an empty one means nothing was executed.
-        let command = ($env.SIVTR_COMMAND? | default "")
-        $env.SIVTR_COMMAND = ""
-        if ($command | is-empty) { return }
-        let code = (($env.LAST_EXIT_CODE? | default 0) | into int)
-        ^sivtr pty-proxy report --command-id (random uuid) --command $command --prompt "" --cwd $"(pwd)" --exit $code
-    }
-    $env.config.hooks.pre_execution = (($env.config.hooks.pre_execution? | default []) | append {|| _sivtr_pre_execution })
-    $env.config.hooks.pre_prompt = (($env.config.hooks.pre_prompt? | default []) | append {|| _sivtr_pre_prompt })
-}
-if $nu.is-interactive and (($env.SIVTR_PTY_PROXIED? | default "") == "") and (($env.SIVTR_NO_PTY_PROXY? | default "") == "") and (which sivtr | is-not-empty) {
-    exec sivtr pty-proxy run nu
-}
-# <<< sivtr shell integration <<<
 
 
 

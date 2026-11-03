@@ -1,0 +1,13 @@
+onboarding = false
+
+[terminal]
+default_shell = "D:\\Workspace\\Apps\\Scoop\\apps\\rustup\\current\\.cargo\\bin\\brush.exe"
+
+[ui]
+agent_panel_sort = "spaces"
+show_agent_labels_on_pane_borders = true
+status_indicators = "symbols"
+
+[theme]
+name = "tokyo-night"
+auto_switch = false

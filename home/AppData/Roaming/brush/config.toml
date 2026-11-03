@@ -1,0 +1,7 @@
+# ==============================================================================
+# brush shell configuration (dotfiles-managed)
+# Docs: https://brush.sh/reference/config-files/
+# ==============================================================================
+
+[ui]
+syntax-highlighting = true
