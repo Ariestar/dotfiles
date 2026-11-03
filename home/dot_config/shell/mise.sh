@@ -1,11 +1,7 @@
 # shellcheck shell=bash
 export __MISE_EXE="${__MISE_EXE:-$(command -v mise 2>/dev/null || echo mise)}"
 __MISE_FLAGS=()
-if [[ "$0" == *brush* ]]; then
-  __MISE_HOOK_ENABLED=0
-else
-  __MISE_HOOK_ENABLED=1
-fi
+__MISE_HOOK_ENABLED=1
 
 export MISE_SHELL=bash
 
