@@ -15,6 +15,15 @@ for _f in ~/.config/shell/*.sh; do
 done
 unset _f
 
+# Brush on Windows: seed hash for commands with companion .cmd shims (fixes upstream #1317)
+if [[ "$0" == *brush* ]]; then
+  for _cmd in scoop npm npx yarn pnpm; do
+    _p="$(type -P "$_cmd" 2>/dev/null)"
+    [ -n "$_p" ] && hash -p "$_p" "$_cmd" 2>/dev/null
+  done
+  unset _cmd _p
+fi
+
 # >>> sivtr shell integration >>>
 export SIVTR_TERMINAL_ID="${SIVTR_TERMINAL_ID:-$$}"
 __sivtr_precmd() {
