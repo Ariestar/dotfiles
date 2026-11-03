@@ -105,11 +105,10 @@ if (-not $Global:_sivtr_prompt_wrapped) {
             $last = Get-History -Count 1 -ErrorAction SilentlyContinue
             if ($last) {
                 $code = if ($null -ne $LASTEXITCODE) { $LASTEXITCODE } else { 0 }
-                sivtr pty-proxy report --command-id "$($last.Id)" --command "$($last.CommandLine)" --prompt "$rendered" --cwd "$($PWD.Path)" --exit $code --echoed-input
+                $sivtrReportOut = sivtr pty-proxy report --command-id "$($last.Id)" --command "$($last.CommandLine)" --prompt "$rendered" --cwd "$($PWD.Path)" --exit $code --echoed-input
+                if ($sivtrReportOut) { [Console]::Out.Write($sivtrReportOut) }
             }
-            # PowerShell has no pre-exec hook, so the block can only open here;
-            # `--echoed-input` tells the proxy the echoed input comes first.
-            [Console]::Write([char]27 + "]133;C" + [char]27 + "\")
+            [Console]::Out.Write("`e]133;C`e\")
         }
         $rendered
     }

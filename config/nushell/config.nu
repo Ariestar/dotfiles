@@ -356,6 +356,7 @@ $env.config = {
 # ─── Chezmoi 跨 Shell 统一别名与补全（源头: .chezmoidata.yaml / dot_config/shell/）───
 source ~/.config/shell/aliases.nu
 source ~/.config/shell/carapace.nu
+source ~/.config/shell/osc7.nu
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,9 @@
+{{ if eq .chezmoi.os "darwin" "linux" -}}
+#!/bin/bash
+# Brewfile hash: {{ include (joinPath .chezmoi.workingTree "Brewfile") | sha256sum }}
+
+if command -v brew >/dev/null 2>&1; then
+    echo "Syncing Homebrew packages from Brewfile..."
+    brew bundle --file={{ joinPath .chezmoi.workingTree "Brewfile" }}
+fi
+{{ end -}}
