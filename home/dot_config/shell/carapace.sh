@@ -1,5 +1,4 @@
 [[ ${BASH_VERSION:-} == 3.* ]] && { printf 'Error: legacy bash is not supported\n' >&2; return 1; }
-[ -d "$HOME/.config/carapace/bin" ] && export PATH="$HOME/.config/carapace/bin:$PATH"
 
 get-env () { echo "${!1}"; }
 set-env () { export "$1=$2"; }
