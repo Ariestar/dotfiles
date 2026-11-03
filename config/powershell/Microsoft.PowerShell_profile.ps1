@@ -84,12 +84,7 @@ if (Get-Command mise -ErrorAction SilentlyContinue) {
     mise activate pwsh | Out-String | Invoke-Expression
 }
 
-# ═══ carapace 跨 Shell 统一富文本智能补全 ═══
-if (Get-Command carapace -ErrorAction SilentlyContinue) {
-    carapace _carapace powershell | Out-String | Invoke-Expression
-}
-
-# ═══ Chezmoi 跨 Shell 统一别名与包装函数（源头: .chezmoidata.yaml）═══
+# ═══ Chezmoi 跨 Shell 统一别名、包装函数与补全集成（源头: dot_config/shell/）═══
 $shellModulesDir = Join-Path $HOME '.config\shell'
 if (Test-Path $shellModulesDir) {
     Get-ChildItem -Path $shellModulesDir -Filter '*.ps1' | ForEach-Object { . $_.FullName }

@@ -353,8 +353,9 @@ $env.config = {
 # 📁 常用别名
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# ─── Chezmoi 跨 Shell 统一别名（源头: .chezmoidata.yaml）───
+# ─── Chezmoi 跨 Shell 统一别名与补全（源头: .chezmoidata.yaml / dot_config/shell/）───
 source ~/.config/shell/aliases.nu
+source ~/.config/shell/carapace.nu
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
