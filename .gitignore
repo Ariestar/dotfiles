@@ -6,13 +6,15 @@
 # Nushell
 # ------------------------------------------
 # History database files (contain sensitive command history)
-config/nushell/history.sqlite3*
-config/nushell/history.txt
+home/dot_config/nushell/history.sqlite3*
+home/dot_config/nushell/history.txt
+*.sqlite3*
 
 # ------------------------------------------
 # YASB (Yet Another Status Bar)
 # ------------------------------------------
 # Log files
+home/dot_config/yasb/*.log
 config/yasb/*.log
 
 # Backup files

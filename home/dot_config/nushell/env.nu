@@ -11,10 +11,6 @@ $env.XDG_CONFIG_HOME = ($nu.home-dir | path join ".config")
 $env.XDG_DATA_HOME = ($nu.home-dir | path join ".local" "share")
 $env.XDG_CACHE_HOME = ($nu.home-dir | path join ".cache")
 
-# 编辑器设置
-$env.EDITOR = "nvim"
-$env.VISUAL = "nvim"
-
 # 语言设置
 $env.LANG = "en_US.UTF-8"
 
@@ -43,12 +39,3 @@ if $nu.os-info.name == 'windows' {
     })
     $env.PATH = ($base_paths | append $current_path_list | uniq)
 }
-
-# Define DOTFILES path
-$env.DOTFILES = (
-    if ("~/dotfiles" | path expand | path exists) {
-        ("~/dotfiles" | path expand)
-    } else {
-        ($nu.home-dir | path join "dotfiles")
-    }
-)

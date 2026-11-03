@@ -7,28 +7,25 @@
 
 ```text
 dotfiles/
-├── config/                    # 真实配置文件（chezmoi source）
-│   ├── nushell/               #   Nushell 配置 (config.nu / env.nu)
-│   ├── atuin/                 #   Shell 历史搜索
-│   ├── nvim/                  #   Neovim (LazyVim)
-│   ├── yazi/                  #   Yazi 文件管理器 (含 keymap.toml)
-│   ├── yasb/                  #   Yasb 状态栏
-│   ├── starship.toml          #   Starship 提示符
-│   ├── starship_light.toml    #   Starship 亮色主题
-│   ├── dotfiles.env           #   DOTFILES_ENABLE_* 功能开关
-│   ├── bash/.bashrc
-│   ├── powershell/            #   PowerShell 7 profile
-│   ├── powershell5/           #   Windows PowerShell 5.1 profile
-│   ├── glazewm/               #   GlazeWM 窗口管理器
-│   └── git/attributes         #   Git 全局换行规则
-├── dot_config/                # 安装层：symlink 模板 -> ~/.config/*
-├── dot_glzr/                  # 安装层：~/.glzr/glazewm/config.yaml
-├── Documents/                 # 安装层：~/Documents/PowerShell* profile
-├── agent/                     # AI agent 提示词（不由 chezmoi 安装）
-├── run_once_update-git-config.ps1  # 首装时设置 core.attributesFile
+├── .chezmoiroot               # 设置 home 为 target root
+├── home/                      # Chezmoi 管理的目标用户家目录源文件
+│   ├── dot_bashrc             #   ~/.bashrc (Brush / Bash)
+│   ├── dot_config/            #   ~/.config/
+│   │   ├── nushell/           #     Nushell 配置 (config.nu / env.nu)
+│   │   ├── shell/             #     跨 Shell 统一模块 (aliases, carapace, osc7, yy, zoxide, atuin)
+│   │   ├── atuin/             #     Shell 历史搜索
+│   │   ├── mise/              #     mise 环境变量与工具定义
+│   │   ├── nvim/              #     Neovim (LazyVim)
+│   │   ├── yazi/              #     Yazi 文件管理器
+│   │   ├── yasb/              #     Yasb 状态栏
+│   │   └── starship.toml      #     Starship 提示符
+│   ├── Documents/             #   PowerShell 7 及 5.1 Profile
+│   ├── dot_glzr/              #   ~/.glzr/glazewm/config.yaml
+│   └── AppData/Roaming/       #   Windows 原生漫游配置 (brush, herdr)
+├── agent/                     # AI agent 提示词
 ├── install.sh                 # chezmoi bootstrap 安装脚本
 ├── uninstall.sh               # chezmoi destroy 卸载脚本
-└── .chezmoiignore             # 不参与安装的条目
+└── Brewfile                   # macOS/Linux 软件包清单
 ```
 
 ## 安装
@@ -52,13 +49,13 @@ install.sh 会：
 
 | 目标 | 来源 |
 | --- | --- |
-| `~/.config/{nushell,atuin,nvim,yazi,yasb}` | `config/` 对应目录 |
-| `~/.config/{starship.toml,starship_light.toml,dotfiles.env}` | `config/` 对应文件 |
-| `~/.config/git/attributes` | `config/git/attributes` |
-| `~/.bashrc` | `config/bash/.bashrc` |
-| `~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1` | `config/powershell/` |
-| `~/Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1` | `config/powershell5/` |
-| `~/.glzr/glazewm/config.yaml` | `config/glazewm/config.yaml` |
+| `~/.config/{nushell,atuin,nvim,yazi,yasb,mise,shell}` | `home/dot_config/` |
+| `~/.config/{starship.toml,starship_light.toml}` | `home/dot_config/` |
+| `~/.config/git/attributes` | `home/dot_config/git/attributes` |
+| `~/.bashrc` | `home/dot_bashrc` |
+| `~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1` | `home/Documents/PowerShell/` |
+| `~/Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1` | `home/Documents/WindowsPowerShell/` |
+| `~/.glzr/glazewm/config.yaml` | `home/dot_glzr/glazewm/config.yaml` |
 
 ## 日常使用
 
