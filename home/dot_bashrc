@@ -5,6 +5,17 @@ if [ -z "$TERM" ] || [ "$TERM" = "dumb" ]; then
   export TERM="xterm-256color"
 fi
 
+# ─── Windows PATH 规范化防御（防止外部父进程冒号污染导致 System32 失联）───
+case "$OSTYPE" in
+  msys*|cygwin*|win32*|windows*)
+    PATH="${PATH//:C:\\/;C:\\}"
+    PATH="${PATH//:D:\\/;D:\\}"
+    PATH="${PATH//:c:\\/;c:\\}"
+    PATH="${PATH//:d:\\/;d:\\}"
+    export PATH
+    ;;
+esac
+
 # ─── Chezmoi 跨 Shell 统一别名、补全与提示符集成（纯静态无管道加载）───
 for _f in ~/.config/shell/*.sh; do
   [ -r "$_f" ] && source "$_f"
