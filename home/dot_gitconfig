@@ -1,0 +1,37 @@
+[user]
+	name = Ariestar
+	email = 1941137088@qq.com
+[credential "https://kkgithub.com"]
+	provider = generic
+[http]
+	postBuffer = 524288000
+[credential]
+	helper = manager
+[credential "helperselector"]
+	selected = manager
+[credential "https://github.com"]
+	helper = 
+	helper = !'D:\\Workspace\\Apps\\Scoop\\apps\\gh\\current\\bin\\gh.exe' auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !'D:\\Workspace\\Apps\\Scoop\\apps\\gh\\current\\bin\\gh.exe' auth git-credential
+[core]
+	pager = delta
+	untrackedCache = true
+	fsmonitor = false
+	longpaths = true
+	autocrlf = false
+	attributesFile = C:\\Users\\19411_4bs7lzt\\.config\\git\\attributes
+	editor = nvim --wait
+[safe]
+	directory = *
+[windows]
+	appendAtomically = false
+[fetch]
+	prune = true
+[rerere]
+	enabled = true
+[feature]
+	manyFiles = true
+[init]
+	defaultBranch = main
