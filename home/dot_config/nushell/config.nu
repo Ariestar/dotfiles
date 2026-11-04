@@ -437,23 +437,6 @@ if ($nu.is-interactive and $env.WT_SESSION? != null) {
     }
 }
 
-# 旧的自定义提示符（已被 Starship 替代）
-# $env.PROMPT_COMMAND = {||
-#     let dir = match (do --ignore-errors { $env.PWD | path relative-to $nu.home-path }) {
-#         null => $env.PWD
-#         '' => '~'
-#         $relative_pwd => ([~ $relative_pwd] | path join)
-#     }
-#     let path_color = (ansi green_bold)
-#     let separator_color = (ansi cyan)
-#     let git_color = (ansi magenta)
-#     let reset = (ansi reset)
-#     let git_branch = (do --ignore-errors { git rev-parse --abbrev-ref HEAD } | complete | get stdout | str trim)
-#     let git_info = if ($git_branch | is-not-empty) { $" ($separator_color)on ($git_color)󰊢 ($git_branch)($reset)" } else { "" }
-#     $"($path_color)($dir)($reset)($git_info) ($separator_color)❯($reset) "
-# }
-
-
 def oo [] {
     let os = (sys host | get name)
     if $os == "Windows" {
