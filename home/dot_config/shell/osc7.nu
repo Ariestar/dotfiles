@@ -4,7 +4,7 @@
 let osc7_hook = {||
     let p = ($env.PWD | str replace --all '\' '/')
     let p = if ($p | str starts-with '/') { $p } else { $"/" + $p }
-    print -n $"(char esc)]7;file://localhost($p)(char esc)\\"
+    print -n $"\e]7;file://localhost($p)\e\\"
 }
 
 $env.config = ($env.config? | default {} | merge {
