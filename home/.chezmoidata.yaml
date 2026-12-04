@@ -6,6 +6,7 @@
 aliases:
   # Navigation & Quick Jumps
   c: "clear"
+  o: "explorer ."
   dot: "cd D:/Coding/dotfiles"
   "~": "cd ~"
   "..": "cd .."
