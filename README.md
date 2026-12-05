@@ -1,7 +1,8 @@
 # Dotfiles
 
 跨平台配置文件管理仓库（Windows / macOS / Linux），由 [chezmoi](https://www.chezmoi.io/) 管理。
-安装方式为符号链接：**改目标文件 = 改仓库**，修改后 `git add/commit/push` 即可同步。
+仓库是唯一事实源：修改 `home/` 下的源文件后运行 `chezmoi apply` 写入目标；
+目标侧已有改动用 `chezmoi add <target>` 回收到仓库，再 `git add/commit/push`。
 
 ## 目录结构
 
@@ -19,9 +20,12 @@ dotfiles/
 │   │   ├── yazi/              #     Yazi 文件管理器
 │   │   ├── yasb/              #     Yasb 状态栏
 │   │   └── starship.toml      #     Starship 提示符
+│   ├── dot_claude/            #   ~/.claude (CLAUDE.md, RTK.md, settings.json)
 │   ├── Documents/             #   PowerShell 7 及 5.1 Profile
 │   ├── dot_glzr/              #   ~/.glzr/glazewm/config.yaml
-│   └── AppData/Roaming/       #   Windows 原生漫游配置 (brush, herdr)
+│   └── AppData/               #   Windows 原生配置
+│       ├── Roaming/           #     brush, herdr, rtk
+│       └── Local/Packages/    #     Windows Terminal settings.json
 ├── agent/                     # AI agent 提示词
 ├── install.sh                 # chezmoi bootstrap 安装脚本
 ├── uninstall.sh               # chezmoi destroy 卸载脚本
@@ -41,9 +45,8 @@ cd dotfiles
 install.sh 会：
 
 1. 安装 chezmoi（如缺失）
-2. 建立 `~/dotfiles` 软链（`$env:DOTFILES` 约定，env.nu / PS profile 依赖）
-3. 写入 `~/.config/chezmoi/chezmoi.toml`（sourceDir 指向本仓库）
-4. `chezmoi apply` 安装全部配置
+2. 渲染 `~/.config/chezmoi/chezmoi.toml`（sourceDir 指向本仓库，由 `home/dot_config/chezmoi/chezmoi.toml.tmpl` 生成）
+3. `chezmoi apply` 安装全部配置并执行 `chezmoi verify` 校验
 
 ## 安装目标
 
@@ -56,10 +59,19 @@ install.sh 会：
 | `~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1` | `home/Documents/PowerShell/` |
 | `~/Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1` | `home/Documents/WindowsPowerShell/` |
 | `~/.glzr/glazewm/config.yaml` | `home/dot_glzr/glazewm/config.yaml` |
+| `~/.config/chezmoi/chezmoi.toml` | `home/dot_config/chezmoi/chezmoi.toml.tmpl` |
+| `~/.config/opencode/{opencode.json,AGENTS.md,plugins/}` | `home/dot_config/opencode/` |
+| `~/.config/alma/mcp.json` | `home/dot_config/alma/mcp.json` |
+| `~/.claude/{CLAUDE.md,RTK.md,settings.json}` | `home/dot_claude/` |
+| `~/AppData/Roaming/rtk/{config.toml,filters.toml}` | `home/AppData/Roaming/rtk/` |
+| `~/AppData/Local/Packages/Microsoft.WindowsTerminal_*/LocalState/settings.json` | `home/AppData/Local/Packages/` |
+
+> `~/.t3` 是指向 Scoop persist 的 junction，chezmoi 无法穿透管理，故未纳管。
 
 ## 日常使用
 
-- 修改配置：直接编辑 `config/` 下文件，改动即时生效，之后 git 提交
+- 修改配置：编辑本仓库 `home/` 下的源文件，然后 `chezmoi apply`
+- 回收目标侧改动：`chezmoi add <target>` 或 `chezmoi re-add`
 - 检查状态：`chezmoi diff` / `chezmoi status`
 - 新机器安装：clone 仓库后运行 `./install.sh`
 - 卸载：`./uninstall.sh`（`chezmoi destroy -f` 删除所有受管目标）

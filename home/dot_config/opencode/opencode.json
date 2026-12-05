@@ -1,0 +1,34 @@
+{
+  "mcp": {
+    "magpie": {
+      "type": "remote",
+      "url": "http://127.0.0.1:3425/mcp/magpie/hub/opencode",
+      "enabled": true
+    }
+  },
+  "model": "magpie/group/deepseek#high",
+  "providers": {
+    "magpie": {
+      "compatibility": {
+        "supportsPromptCacheKey": true
+      },
+      "name": "magpie",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
+        "apiKey": "magpie",
+        "baseURL": "http://127.0.0.1:3425/v1"
+      }
+    },
+    "claude-agent": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:18787/bili/https://api.anthropic.com"
+      }
+    }
+  },
+  "plugins": [
+    "C:\\Users\\19411_4bs7lzt\\.config\\opencode\\plugins\\billion-context"
+  ],
+  "compaction": {
+    "auto": false
+  }
+}
