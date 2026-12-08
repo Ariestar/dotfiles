@@ -35,3 +35,11 @@
 	manyFiles = true
 [init]
 	defaultBranch = main
+[credential "https://git.cafe"]
+	helper = 
+	helper = !cafe auth http credential --host 'git.cafe'
+	useHttpPath = true
+[pull]
+	rebase = false
+[http "https://github.com"]
+	proxy = http://127.0.0.1:7897

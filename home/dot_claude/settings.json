@@ -23,12 +23,17 @@
       },
       {
         "description": "via magpie",
+        "label": "Qwen4 Max · routing group",
+        "model": "auto/qwen4-max[1m]"
+      },
+      {
+        "description": "via magpie",
         "label": "Gemini 4 Hydrogen · routing group",
         "model": "auto/gemini-4-hydrogen[1m]"
       },
       {
         "description": "via magpie",
-        "label": "ERNIE-5.5-Flash-Preview (free) · routing group",
+        "label": "ERNIE-5.5-Flash-Preview · routing group",
         "model": "auto/ernie-5.5-flash-preview:free[1m]"
       },
       {
@@ -53,23 +58,8 @@
       },
       {
         "description": "via magpie",
-        "label": "Claude Opus 4.5 (latest) · routing group",
-        "model": "auto/claude-opus-4-5"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Opus 4.6 · routing group",
-        "model": "auto/claude-opus-4-6[1m]"
-      },
-      {
-        "description": "via magpie",
         "label": "Claude Opus 4.7 · routing group",
         "model": "auto/claude-opus-4-7[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Sonnet 4.5 (latest) · routing group",
-        "model": "auto/claude-sonnet-4-5[1m]"
       },
       {
         "description": "via magpie",
@@ -138,6 +128,16 @@
       },
       {
         "description": "via magpie",
+        "label": "GPT-5.4 mini · routing group",
+        "model": "auto/gpt-5.4-mini"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 nano · routing group",
+        "model": "auto/gpt-5.4-nano"
+      },
+      {
+        "description": "via magpie",
         "label": "Big Pickle · routing group",
         "model": "auto/big-pickle"
       },
@@ -153,18 +153,8 @@
       },
       {
         "description": "via magpie",
-        "label": "Claude Fable 5 · routing group",
-        "model": "auto/claude-fable-5[1m]"
-      },
-      {
-        "description": "via magpie",
         "label": "Claude Fable 5.1 · routing group",
         "model": "auto/claude-fable-5-1[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Haiku 4.5 (latest) · routing group",
-        "model": "auto/claude-haiku-4-5"
       },
       {
         "description": "via magpie",
@@ -173,28 +163,8 @@
       },
       {
         "description": "via magpie",
-        "label": "Claude Opus 4.8 · routing group",
-        "model": "auto/claude-opus-4-8[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Opus 5 · routing group",
-        "model": "auto/claude-opus-5[1m]"
-      },
-      {
-        "description": "via magpie",
         "label": "Claude Opus 5.5 · routing group",
         "model": "auto/claude-opus-5-5[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Sonnet 4.6 · routing group",
-        "model": "auto/claude-sonnet-4-6[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Sonnet 5 · routing group",
-        "model": "auto/claude-sonnet-5[1m]"
       },
       {
         "description": "via magpie",
@@ -213,8 +183,8 @@
       },
       {
         "description": "via magpie",
-        "label": "Beam Free · routing group",
-        "model": "auto/beam-free[1m]"
+        "label": "Gemini 4 Argon · routing group",
+        "model": "auto/gemini-4-argon[1m]"
       },
       {
         "description": "via magpie",
@@ -225,11 +195,6 @@
         "description": "via magpie",
         "label": "Grok 4.7 · routing group",
         "model": "auto/grok-4.7"
-      },
-      {
-        "description": "via magpie",
-        "label": "Muse Spark 1.3 Contributor · routing group",
-        "model": "auto/muse-spark-1.3-contributor[1m]"
       },
       {
         "description": "via magpie",
@@ -245,6 +210,11 @@
         "description": "via magpie",
         "label": "Qwen3.8 Max · routing group",
         "model": "auto/qwen3.8-max[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K3.1 Pro · routing group",
+        "model": "auto/kimi-k3.1-pro[1m]"
       },
       {
         "description": "via magpie",
@@ -273,18 +243,13 @@
       },
       {
         "description": "via magpie",
-        "label": "MiniMax M4 · routing group",
+        "label": "MiniMax-M4 · routing group",
         "model": "auto/minimax-m4[1m]"
       },
       {
         "description": "via magpie",
-        "label": "Kimi K3.1 Pro · routing group",
-        "model": "auto/kimi-k3.1-pro[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Gemini 4 Argon · routing group",
-        "model": "auto/gemini-4-argon[1m]"
+        "label": "Step 5 · routing group",
+        "model": "auto/step-5[1m]"
       },
       {
         "description": "via magpie",
@@ -313,31 +278,6 @@
       },
       {
         "description": "via magpie",
-        "label": "MiniMax-M3.1-Flash · bai",
-        "model": "bai/minimax-m3.1-flash[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "MiniMax-M3 · bai",
-        "model": "bai/minimax-m3[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "MiniMax-M2.7 · bai",
-        "model": "bai/minimax-m2.7"
-      },
-      {
-        "description": "via magpie",
-        "label": "GLM-5.1 · bai",
-        "model": "bai/glm-5.1"
-      },
-      {
-        "description": "via magpie",
-        "label": "GLM-5.2 · bai",
-        "model": "bai/glm-5.2[1m]"
-      },
-      {
-        "description": "via magpie",
         "label": "GPT-6.2 Astra · bai",
         "model": "bai/gpt-6.2-astra"
       },
@@ -353,13 +293,18 @@
       },
       {
         "description": "via magpie",
+        "label": "MiniMax-M3.1-Flash · bai",
+        "model": "bai/minimax-m3.1-flash[1m]"
+      },
+      {
+        "description": "via magpie",
         "label": "GPT-6.1 Sol · bai",
         "model": "bai/gpt-6.1-sol"
       },
       {
         "description": "via magpie",
-        "label": "GPT-6 Astra · bai",
-        "model": "bai/gpt-6-astra"
+        "label": "GPT-6 Luna · bai",
+        "model": "bai/gpt-6-luna"
       },
       {
         "description": "via magpie",
@@ -368,8 +313,13 @@
       },
       {
         "description": "via magpie",
-        "label": "GPT-6 Luna · bai",
-        "model": "bai/gpt-6-luna"
+        "label": "GPT-6 Astra · bai",
+        "model": "bai/gpt-6-astra"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Luna · bai",
+        "model": "bai/gpt-5.6-luna"
       },
       {
         "description": "via magpie",
@@ -383,13 +333,13 @@
       },
       {
         "description": "via magpie",
-        "label": "GPT-5.6 Luna · bai",
-        "model": "bai/gpt-5.6-luna"
+        "label": "GLM-5.2 · bai",
+        "model": "bai/glm-5.2[1m]"
       },
       {
         "description": "via magpie",
-        "label": "GPT-5.5 · bai",
-        "model": "bai/gpt-5.5"
+        "label": "MiniMax-M3 · bai",
+        "model": "bai/minimax-m3[1m]"
       },
       {
         "description": "via magpie",
@@ -398,18 +348,18 @@
       },
       {
         "description": "via magpie",
-        "label": "GPT-5.4 · bai",
-        "model": "bai/gpt-5.4"
+        "label": "GPT-5.5 · bai",
+        "model": "bai/gpt-5.5"
       },
       {
         "description": "via magpie",
-        "label": "GPT-5.2 · bai",
-        "model": "bai/gpt-5.2"
+        "label": "GLM-5.1 · bai",
+        "model": "bai/glm-5.1"
       },
       {
         "description": "via magpie",
-        "label": "GPT-5.4 Pro · bai",
-        "model": "bai/gpt-5.4-pro"
+        "label": "MiniMax-M2.7 · bai",
+        "model": "bai/minimax-m2.7"
       },
       {
         "description": "via magpie",
@@ -418,13 +368,28 @@
       },
       {
         "description": "via magpie",
-        "label": "GPT-5 Mini · bai",
-        "model": "bai/gpt-5-mini"
+        "label": "GPT-5.4 nano · bai",
+        "model": "bai/gpt-5.4-nano"
       },
       {
         "description": "via magpie",
-        "label": "GPT-5.4 nano · bai",
-        "model": "bai/gpt-5.4-nano"
+        "label": "GPT-5.4 · bai",
+        "model": "bai/gpt-5.4"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 Pro · bai",
+        "model": "bai/gpt-5.4-pro"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.2 · bai",
+        "model": "bai/gpt-5.2"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5 Mini · bai",
+        "model": "bai/gpt-5-mini"
       },
       {
         "description": "via magpie",
@@ -433,18 +398,8 @@
       },
       {
         "description": "via magpie",
-        "label": "GPT-5.6 Terra · cloudtop",
-        "model": "cloudtop/gpt-5.6-terra"
-      },
-      {
-        "description": "via magpie",
         "label": "GPT-5.6 Luna · cloudtop",
         "model": "cloudtop/gpt-5.6-luna"
-      },
-      {
-        "description": "via magpie",
-        "label": "GPT-5.5 · cloudtop",
-        "model": "cloudtop/gpt-5.5"
       },
       {
         "description": "via magpie",
@@ -453,8 +408,13 @@
       },
       {
         "description": "via magpie",
-        "label": "Evomap GLM 5.1 · evomap",
-        "model": "evomap/evomap-glm-5.1"
+        "label": "GPT-5.6 Terra · cloudtop",
+        "model": "cloudtop/gpt-5.6-terra"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.5 · cloudtop",
+        "model": "cloudtop/gpt-5.5"
       },
       {
         "description": "via magpie",
@@ -463,93 +423,13 @@
       },
       {
         "description": "via magpie",
+        "label": "Evomap GLM 5.1 · evomap",
+        "model": "evomap/evomap-glm-5.1"
+      },
+      {
+        "description": "via magpie",
         "label": "DeepSeek V4.1 Flash 1017 · relay-1y",
         "model": "relay-1y/deepseek-v4.1-flash:1017[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Big Pickle · OpenCode Zen",
-        "model": "opencode-zen/big-pickle"
-      },
-      {
-        "description": "via magpie",
-        "label": "MiMo-V2.6-Flash Free · OpenCode Zen",
-        "model": "opencode-zen/mimo-v2.6-flash-free"
-      },
-      {
-        "description": "via magpie",
-        "label": "DeepSeek V4.1 Flash Free · OpenCode Zen",
-        "model": "opencode-zen/deepseek-v4.1-flash-free"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Fable 5 · OpenCode Zen",
-        "model": "opencode-zen/claude-fable-5[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Fable 5.1 · OpenCode Zen",
-        "model": "opencode-zen/claude-fable-5-1[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Haiku 4.5 · OpenCode Zen",
-        "model": "opencode-zen/claude-haiku-4-5"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Haiku 5.5 · OpenCode Zen",
-        "model": "opencode-zen/claude-haiku-5-5[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Opus 4.5 · OpenCode Zen",
-        "model": "opencode-zen/claude-opus-4-5"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Opus 4.6 · OpenCode Zen",
-        "model": "opencode-zen/claude-opus-4-6[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Opus 4.7 · OpenCode Zen",
-        "model": "opencode-zen/claude-opus-4-7[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Opus 4.8 · OpenCode Zen",
-        "model": "opencode-zen/claude-opus-4-8[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Opus 5 · OpenCode Zen",
-        "model": "opencode-zen/claude-opus-5[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Opus 5.5 · OpenCode Zen",
-        "model": "opencode-zen/claude-opus-5-5[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Sonnet 4.5 · OpenCode Zen",
-        "model": "opencode-zen/claude-sonnet-4-5[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Sonnet 4.6 · OpenCode Zen",
-        "model": "opencode-zen/claude-sonnet-4-6[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Sonnet 5 · OpenCode Zen",
-        "model": "opencode-zen/claude-sonnet-5[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Sonnet 5.5 · OpenCode Zen",
-        "model": "opencode-zen/claude-sonnet-5-5[1m]"
       },
       {
         "description": "via magpie",
@@ -558,28 +438,48 @@
       },
       {
         "description": "via magpie",
-        "label": "DeepSeek V4 Pro · OpenCode Zen",
-        "model": "opencode-zen/deepseek-v4-pro[1m]"
+        "label": "DeepSeek V4.1 Flash Free · OpenCode Zen",
+        "model": "opencode-zen/deepseek-v4.1-flash-free"
       },
       {
         "description": "via magpie",
-        "label": "Gemini 3.5 Flash · OpenCode Zen",
-        "model": "opencode-zen/gemini-3.5-flash[1m]"
+        "label": "Gemini 4 Argon · OpenCode Zen",
+        "model": "opencode-zen/gemini-4-argon[1m]"
       },
       {
         "description": "via magpie",
-        "label": "Gemini 3.5 Flash Lite · OpenCode Zen",
-        "model": "opencode-zen/gemini-3.5-flash-lite[1m]"
+        "label": "Claude Haiku 5.5 · OpenCode Zen",
+        "model": "opencode-zen/claude-haiku-5-5[1m]"
       },
       {
         "description": "via magpie",
-        "label": "Gemini 3.6 Flash · OpenCode Zen",
-        "model": "opencode-zen/gemini-3.6-flash[1m]"
+        "label": "GPT-6.1 Sol · OpenCode Zen",
+        "model": "opencode-zen/gpt-6.1-sol"
       },
       {
         "description": "via magpie",
-        "label": "Gemini 3.7 Flash · OpenCode Zen",
-        "model": "opencode-zen/gemini-3.7-flash[1m]"
+        "label": "Claude Sonnet 5.5 · OpenCode Zen",
+        "model": "opencode-zen/claude-sonnet-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5.5 · OpenCode Zen",
+        "model": "opencode-zen/claude-opus-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Luna · OpenCode Zen",
+        "model": "opencode-zen/gpt-6-luna"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiMo-V2.6-Flash Free · OpenCode Zen",
+        "model": "opencode-zen/mimo-v2.6-flash-free"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6 Astra · OpenCode Zen",
+        "model": "opencode-zen/gpt-6-astra"
       },
       {
         "description": "via magpie",
@@ -588,8 +488,63 @@
       },
       {
         "description": "via magpie",
-        "label": "Auto Free · Kilo Gateway",
-        "model": "kilo/kilo-auto/free"
+        "label": "Claude Fable 5.1 · OpenCode Zen",
+        "model": "opencode-zen/claude-fable-5-1[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3-Flash · OpenCode Zen",
+        "model": "opencode-zen/glm-5.3-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3 · OpenCode Zen",
+        "model": "opencode-zen/glm-5.3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 3.5 Flash Lite · OpenCode Zen",
+        "model": "opencode-zen/gemini-3.5-flash-lite[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4 Pro · OpenCode Zen",
+        "model": "opencode-zen/deepseek-v4-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.5 · OpenCode Zen",
+        "model": "opencode-zen/gpt-5.5"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.5 Pro · OpenCode Zen",
+        "model": "opencode-zen/gpt-5.5-pro"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 Mini · OpenCode Zen",
+        "model": "opencode-zen/gpt-5.4-mini"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.4 Nano · OpenCode Zen",
+        "model": "opencode-zen/gpt-5.4-nano"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.3 Codex · OpenCode Zen",
+        "model": "opencode-zen/gpt-5.3-codex"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.3 Codex Spark · OpenCode Zen",
+        "model": "opencode-zen/gpt-5.3-codex-spark"
+      },
+      {
+        "description": "via magpie",
+        "label": "Big Pickle · OpenCode Zen",
+        "model": "opencode-zen/big-pickle"
       },
       {
         "description": "via magpie",
@@ -598,13 +553,13 @@
       },
       {
         "description": "via magpie",
-        "label": "LiquidAI: LFM3-1.7B (free) · Kilo Gateway",
-        "model": "kilo/liquid/lfm-3-1.7b:free"
+        "label": "Particle AI: Particle-1 (free) · Kilo Gateway",
+        "model": "kilo/particle-ai/particle-1:free[1m]"
       },
       {
         "description": "via magpie",
-        "label": "Particle AI: Particle-1 (free) · Kilo Gateway",
-        "model": "kilo/particle-ai/particle-1:free[1m]"
+        "label": "LiquidAI: LFM3-1.7B (free) · Kilo Gateway",
+        "model": "kilo/liquid/lfm-3-1.7b:free"
       },
       {
         "description": "via magpie",
@@ -613,18 +568,18 @@
       },
       {
         "description": "via magpie",
-        "label": "Dots Studio: Dots3-Note Preview (free) · Kilo Gateway",
-        "model": "kilo/dots-studio/dots-3-note-preview:free"
+        "label": "Glyph Cluster · Kilo Gateway",
+        "model": "kilo/stealth/glyph-cluster"
+      },
+      {
+        "description": "via magpie",
+        "label": "Reflection: Beam 1.0 (Free) · Kilo Gateway",
+        "model": "kilo/reflection/beam-free[1m]"
       },
       {
         "description": "via magpie",
         "label": "NVIDIA: Nemotron 3.5 Lightning (free) · Kilo Gateway",
         "model": "kilo/nvidia/nemotron-3.5-lightning:free[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Cohere: North Mini Code (free) · Kilo Gateway",
-        "model": "kilo/cohere/north-mini-code:free"
       },
       {
         "description": "via magpie",
@@ -638,18 +593,53 @@
       },
       {
         "description": "via magpie",
+        "label": "Auto Free · Kilo Gateway",
+        "model": "kilo/kilo-auto/free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Dots Studio: Dots3-Note Preview (free) · Kilo Gateway",
+        "model": "kilo/dots-studio/dots-3-note-preview:free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Cohere: North Mini Code (free) · Kilo Gateway",
+        "model": "kilo/cohere/north-mini-code:free"
+      },
+      {
+        "description": "via magpie",
         "label": "OpenRouter Free Models Router · Kilo Gateway",
         "model": "kilo/openrouter/free"
       },
       {
         "description": "via magpie",
-        "label": "Reflection: Beam 1.0 (Free) · Kilo Gateway",
-        "model": "kilo/reflection/beam-free[1m]"
+        "label": "Qwen4 Max · OpenCode Go",
+        "model": "opencode-go/qwen4-max[1m]"
       },
       {
         "description": "via magpie",
-        "label": "Glyph Cluster · Kilo Gateway",
-        "model": "kilo/stealth/glyph-cluster"
+        "label": "Hy4 · OpenCode Go",
+        "model": "opencode-go/hy4"
+      },
+      {
+        "description": "via magpie",
+        "label": "LongCat-2.5 · OpenCode Go",
+        "model": "opencode-go/longcat-2.5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Iceman Contributor Free · OpenCode Go",
+        "model": "opencode-go/iceman-contributor-free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K3.1 Pro · OpenCode Go",
+        "model": "opencode-go/kimi-k3.1-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiniMax M3.1 Flash · OpenCode Go",
+        "model": "opencode-go/minimax-m3.1-flash[1m]"
       },
       {
         "description": "via magpie",
@@ -658,43 +648,8 @@
       },
       {
         "description": "via magpie",
-        "label": "DeepSeek V4 Pro · OpenCode Go",
-        "model": "opencode-go/deepseek-v4-pro[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "GLM-5.3 · OpenCode Go",
-        "model": "opencode-go/glm-5.3[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Grok 4.7 · OpenCode Go",
-        "model": "opencode-go/grok-4.7"
-      },
-      {
-        "description": "via magpie",
-        "label": "Muse Spark 1.2 Contributor · OpenCode Go",
-        "model": "opencode-go/muse-spark-1.2-contributor[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Muse Spark 1.3 Contributor · OpenCode Go",
-        "model": "opencode-go/muse-spark-1.3-contributor[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "GLM-5.3-Flash · OpenCode Go",
-        "model": "opencode-go/glm-5.3-flash[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "GPT-5.6 Luna · OpenCode Go",
-        "model": "opencode-go/gpt-5.6-luna"
-      },
-      {
-        "description": "via magpie",
-        "label": "GPT-6 Luna · OpenCode Go",
-        "model": "opencode-go/gpt-6-luna"
+        "label": "Gemini 4 Argon · OpenCode Go",
+        "model": "opencode-go/gemini-4-argon[1m]"
       },
       {
         "description": "via magpie",
@@ -703,23 +658,8 @@
       },
       {
         "description": "via magpie",
-        "label": "Hy3 · OpenCode Go",
-        "model": "opencode-go/hy3"
-      },
-      {
-        "description": "via magpie",
-        "label": "Hy4 preview · OpenCode Go",
-        "model": "opencode-go/hy4-preview"
-      },
-      {
-        "description": "via magpie",
-        "label": "Kimi K2.7 Code · OpenCode Go",
-        "model": "opencode-go/kimi-k2.7-code"
-      },
-      {
-        "description": "via magpie",
-        "label": "Kimi K3 · OpenCode Go",
-        "model": "opencode-go/kimi-k3[1m]"
+        "label": "GPT-6 Luna · OpenCode Go",
+        "model": "opencode-go/gpt-6-luna"
       },
       {
         "description": "via magpie",
@@ -733,33 +673,18 @@
       },
       {
         "description": "via magpie",
-        "label": "MiniMax-M3 · OpenCode Go",
-        "model": "opencode-go/minimax-m3[1m]"
+        "label": "Grok 4.7 · OpenCode Go",
+        "model": "opencode-go/grok-4.7"
       },
       {
         "description": "via magpie",
-        "label": "MiniMax M3.1 Flash · OpenCode Go",
-        "model": "opencode-go/minimax-m3.1-flash[1m]"
+        "label": "Muse Spark 1.3 Contributor · OpenCode Go",
+        "model": "opencode-go/muse-spark-1.3-contributor[1m]"
       },
       {
         "description": "via magpie",
-        "label": "LongCat-2.0 · OpenCode Go",
-        "model": "opencode-go/longcat-2.0[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Step 5 Preview · OpenCode Go",
-        "model": "opencode-go/step-5-preview[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Beam Free · OpenCode Go",
-        "model": "opencode-go/beam-free[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Qwen3.8 Max · OpenCode Go",
-        "model": "opencode-go/qwen3.8-max[1m]"
+        "label": "GLM-5.3-Flash · OpenCode Go",
+        "model": "opencode-go/glm-5.3-flash[1m]"
       },
       {
         "description": "via magpie",
@@ -768,8 +693,43 @@
       },
       {
         "description": "via magpie",
+        "label": "GLM-5.3 · OpenCode Go",
+        "model": "opencode-go/glm-5.3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Muse Spark 1.2 Contributor · OpenCode Go",
+        "model": "opencode-go/muse-spark-1.2-contributor[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.8 Max · OpenCode Go",
+        "model": "opencode-go/qwen3.8-max[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K3 · OpenCode Go",
+        "model": "opencode-go/kimi-k3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Luna · OpenCode Go",
+        "model": "opencode-go/gpt-5.6-luna"
+      },
+      {
+        "description": "via magpie",
         "label": "Qwen3.7 Plus · OpenCode Go",
         "model": "opencode-go/qwen3.7-plus[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiniMax-M3 · OpenCode Go",
+        "model": "opencode-go/minimax-m3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4 Pro · OpenCode Go",
+        "model": "opencode-go/deepseek-v4-pro[1m]"
       },
       {
         "description": "via magpie",
@@ -777,12 +737,12 @@
         "model": "zq/deepseek-flash[1m]"
       },
       {
-        "description": "littlepubb@gmail.com · via magpie",
+        "description": "via magpie",
         "label": "Grok 4.7 · Grok",
         "model": "grok/grok-4.7"
       },
       {
-        "description": "littlepubb@gmail.com · via magpie",
+        "description": "via magpie",
         "label": "Grok 4.7 @ 500k · Grok",
         "model": "grok/grok-4.7@500k"
       },
@@ -807,621 +767,626 @@
         "model": "zcode/GLM-5-Turbo"
       },
       {
-        "description": "158****3375 · via magpie",
-        "label": "Auto · WorkBuddy",
-        "model": "workbuddy/auto"
-      },
-      {
-        "description": "158****3375 · via magpie",
-        "label": "Hy4 · WorkBuddy",
-        "model": "workbuddy/hy4std"
-      },
-      {
-        "description": "158****3375 · via magpie",
-        "label": "Hy4 flash (FREE) · WorkBuddy",
-        "model": "workbuddy/hy4flash-free"
-      },
-      {
-        "description": "158****3375 · via magpie",
-        "label": "Hy4 flash · WorkBuddy",
-        "model": "workbuddy/hy4flash"
-      },
-      {
-        "description": "158****3375 · via magpie",
+        "description": "via magpie",
         "label": "MiniMax-M4 · WorkBuddy",
         "model": "workbuddy/minimax-m4[1m]"
       },
       {
-        "description": "158****3375 · via magpie",
-        "label": "DeepSeek-V4.1-Flash · WorkBuddy",
-        "model": "workbuddy/deepseek-v4.1-flash[1m]"
-      },
-      {
-        "description": "158****3375 · via magpie",
-        "label": "GLM-5.4 · WorkBuddy",
-        "model": "workbuddy/glm-5.4[1m]"
-      },
-      {
-        "description": "158****3375 · via magpie",
-        "label": "GLM-5.3-Flash · WorkBuddy",
-        "model": "workbuddy/glm-5.3-flash[1m]"
-      },
-      {
-        "description": "158****3375 · via magpie",
-        "label": "Space-Bunny · WorkBuddy",
-        "model": "workbuddy/space-bunny[1m]"
-      },
-      {
-        "description": "158****3375 · via magpie",
-        "label": "MiniMax-M3.1-Flash · WorkBuddy",
-        "model": "workbuddy/minimax-m3.1-flash[1m]"
-      },
-      {
-        "description": "158****3375 · via magpie",
-        "label": "Kimi-K3.1-Pro · WorkBuddy",
-        "model": "workbuddy/kimi-k3.1-pro[1m]"
-      },
-      {
-        "description": "158****3375 · via magpie",
-        "label": "Kimi-K3 · WorkBuddy",
-        "model": "workbuddy/kimi-k3-1[1m]"
-      },
-      {
-        "description": "158****3375 · via magpie",
-        "label": "DeepSeek-V4-Pro · WorkBuddy",
-        "model": "workbuddy/deepseek-v4-pro[1m]"
-      },
-      {
-        "description": "158****3375 · via magpie",
+        "description": "via magpie",
         "label": "Step-5 · WorkBuddy",
         "model": "workbuddy/step-5[1m]"
       },
       {
-        "description": "158****3375 · via magpie",
+        "description": "via magpie",
+        "label": "GLM-5.4 · WorkBuddy",
+        "model": "workbuddy/glm-5.4[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi-K3.1-Pro · WorkBuddy",
+        "model": "workbuddy/kimi-k3.1-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiniMax-M3.1-Flash · WorkBuddy",
+        "model": "workbuddy/minimax-m3.1-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Space-Bunny · WorkBuddy",
+        "model": "workbuddy/space-bunny[1m]"
+      },
+      {
+        "description": "via magpie",
         "label": "Xiaomi MiMo-V2.6-Pro · WorkBuddy",
         "model": "workbuddy/mimo-v2.6-pro[1m]"
       },
       {
-        "description": "ariestar · via magpie",
-        "label": "Auto · WorkBuddy AI",
-        "model": "workbuddy-ai/auto"
+        "description": "via magpie",
+        "label": "DeepSeek-V4.1-Flash · WorkBuddy",
+        "model": "workbuddy/deepseek-v4.1-flash[1m]"
       },
       {
-        "description": "ariestar · via magpie",
-        "label": "Max · WorkBuddy AI",
-        "model": "workbuddy-ai/max-model"
+        "description": "via magpie",
+        "label": "GLM-5.3-Flash · WorkBuddy",
+        "model": "workbuddy/glm-5.3-flash[1m]"
       },
       {
-        "description": "ariestar · via magpie",
-        "label": "Hy4 · WorkBuddy AI",
-        "model": "workbuddy-ai/hy4std"
+        "description": "via magpie",
+        "label": "DeepSeek-V4-Pro · WorkBuddy",
+        "model": "workbuddy/deepseek-v4-pro[1m]"
       },
       {
-        "description": "ariestar · via magpie",
-        "label": "Hy4 flash · WorkBuddy AI",
-        "model": "workbuddy-ai/hy4flash"
+        "description": "via magpie",
+        "label": "Auto · WorkBuddy",
+        "model": "workbuddy/auto"
       },
       {
-        "description": "ariestar · via magpie",
-        "label": "Hy4 flash (FREE) · WorkBuddy AI",
-        "model": "workbuddy-ai/hy4flash-free"
+        "description": "via magpie",
+        "label": "Hy4 · WorkBuddy",
+        "model": "workbuddy/hy4std"
       },
       {
-        "description": "ariestar · via magpie",
+        "description": "via magpie",
+        "label": "Hy4 flash (FREE) · WorkBuddy",
+        "model": "workbuddy/hy4flash-free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Hy4 flash · WorkBuddy",
+        "model": "workbuddy/hy4flash"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi-K3 · WorkBuddy",
+        "model": "workbuddy/kimi-k3-1[1m]"
+      },
+      {
+        "description": "via magpie",
         "label": "MiniMax-M4 · WorkBuddy AI",
         "model": "workbuddy-ai/minimax-m4[1m]"
       },
       {
-        "description": "ariestar · via magpie",
-        "label": "Deepseek-V4.1-Flash (SG) · WorkBuddy AI",
-        "model": "workbuddy-ai/deepseek-v4.1-flash-sg[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "Deepseek-V4.1-Flash · WorkBuddy AI",
-        "model": "workbuddy-ai/deepseek-v4.1-flash[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "GPT-6.2-Astra · WorkBuddy AI",
-        "model": "workbuddy-ai/gpt-6.2-astra[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "GPT-6-Astra · WorkBuddy AI",
-        "model": "workbuddy-ai/gpt-6-astra[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "GPT-6.2-Sol · WorkBuddy AI",
-        "model": "workbuddy-ai/gpt-6.2-sol[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "GPT-6.1-Sol · WorkBuddy AI",
-        "model": "workbuddy-ai/gpt-6.1-sol[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "GPT-6-Sol · WorkBuddy AI",
-        "model": "workbuddy-ai/gpt-6-sol[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "GPT-6.1-Terra · WorkBuddy AI",
-        "model": "workbuddy-ai/gpt-6.1-terra[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "GPT-6-Luna · WorkBuddy AI",
-        "model": "workbuddy-ai/gpt-6-luna[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "GPT-5.6-Sol · WorkBuddy AI",
-        "model": "workbuddy-ai/gpt-5.6-sol[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "GPT-5.6-Terra · WorkBuddy AI",
-        "model": "workbuddy-ai/gpt-5.6-terra[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "GPT-5.6-Luna · WorkBuddy AI",
-        "model": "workbuddy-ai/gpt-5.6-luna[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "Grok-4.7 · WorkBuddy AI",
-        "model": "workbuddy-ai/grok-4.7"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "Gemini-3.8-Flash · WorkBuddy AI",
-        "model": "workbuddy-ai/gemini-3.8-flash[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "Gemini-4-Hydrogen · WorkBuddy AI",
-        "model": "workbuddy-ai/gemini-4-hydrogen[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
-        "label": "Gemini-4-Argon · WorkBuddy AI",
-        "model": "workbuddy-ai/gemini-4-argon[1m]"
-      },
-      {
-        "description": "ariestar · via magpie",
+        "description": "via magpie",
         "label": "GLM-5.4 · WorkBuddy AI",
         "model": "workbuddy-ai/glm-5.4[1m]"
       },
       {
-        "description": "ariestar · via magpie",
+        "description": "via magpie",
+        "label": "GPT-6.2-Astra · WorkBuddy AI",
+        "model": "workbuddy-ai/gpt-6.2-astra[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.2-Sol · WorkBuddy AI",
+        "model": "workbuddy-ai/gpt-6.2-sol[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini-4-Hydrogen · WorkBuddy AI",
+        "model": "workbuddy-ai/gemini-4-hydrogen[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1-Terra · WorkBuddy AI",
+        "model": "workbuddy-ai/gpt-6.1-terra[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini-4-Argon · WorkBuddy AI",
+        "model": "workbuddy-ai/gemini-4-argon[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6.1-Sol · WorkBuddy AI",
+        "model": "workbuddy-ai/gpt-6.1-sol[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6-Luna · WorkBuddy AI",
+        "model": "workbuddy-ai/gpt-6-luna[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6-Sol · WorkBuddy AI",
+        "model": "workbuddy-ai/gpt-6-sol[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Grok-4.7 · WorkBuddy AI",
+        "model": "workbuddy-ai/grok-4.7"
+      },
+      {
+        "description": "via magpie",
+        "label": "Deepseek-V4.1-Flash · WorkBuddy AI",
+        "model": "workbuddy-ai/deepseek-v4.1-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-6-Astra · WorkBuddy AI",
+        "model": "workbuddy-ai/gpt-6-astra[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini-3.8-Flash · WorkBuddy AI",
+        "model": "workbuddy-ai/gemini-3.8-flash[1m]"
+      },
+      {
+        "description": "via magpie",
         "label": "GLM-5.3 · WorkBuddy AI",
         "model": "workbuddy-ai/glm-5.3[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "Claude Sonnet 5.5 · Command Code Plan",
-        "model": "commandcode-plan/claude-sonnet-5-5[1m]"
+        "description": "via magpie",
+        "label": "GPT-5.6-Luna · WorkBuddy AI",
+        "model": "workbuddy-ai/gpt-5.6-luna[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "Claude Sonnet 5 · Command Code Plan",
-        "model": "commandcode-plan/claude-sonnet-5[1m]"
+        "description": "via magpie",
+        "label": "GPT-5.6-Sol · WorkBuddy AI",
+        "model": "workbuddy-ai/gpt-5.6-sol[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "Claude Sonnet 4.6 · Command Code Plan",
-        "model": "commandcode-plan/claude-sonnet-4-6[1m]"
+        "description": "via magpie",
+        "label": "GPT-5.6-Terra · WorkBuddy AI",
+        "model": "workbuddy-ai/gpt-5.6-terra[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "Claude Fable 5.2 · Command Code Plan",
-        "model": "commandcode-plan/claude-fable-5-2[1m]"
+        "description": "via magpie",
+        "label": "Auto · WorkBuddy AI",
+        "model": "workbuddy-ai/auto"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "Claude Fable 5.1 · Command Code Plan",
-        "model": "commandcode-plan/claude-fable-5-1[1m]"
+        "description": "via magpie",
+        "label": "Max · WorkBuddy AI",
+        "model": "workbuddy-ai/max-model"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "Claude Fable 5 · Command Code Plan",
-        "model": "commandcode-plan/claude-fable-5[1m]"
+        "description": "via magpie",
+        "label": "Hy4 · WorkBuddy AI",
+        "model": "workbuddy-ai/hy4std"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "Claude Opus 5.5 · Command Code Plan",
-        "model": "commandcode-plan/claude-opus-5-5[1m]"
+        "description": "via magpie",
+        "label": "Hy4 flash · WorkBuddy AI",
+        "model": "workbuddy-ai/hy4flash"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "Claude Opus 5 · Command Code Plan",
-        "model": "commandcode-plan/claude-opus-5[1m]"
+        "description": "via magpie",
+        "label": "Hy4 flash (FREE) · WorkBuddy AI",
+        "model": "workbuddy-ai/hy4flash-free"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "Claude Opus 4.8 · Command Code Plan",
-        "model": "commandcode-plan/claude-opus-4-8[1m]"
+        "description": "via magpie",
+        "label": "Deepseek-V4.1-Flash (SG) · WorkBuddy AI",
+        "model": "workbuddy-ai/deepseek-v4.1-flash-sg[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "Claude Opus 4.7 · Command Code Plan",
-        "model": "commandcode-plan/claude-opus-4-7[1m]"
-      },
-      {
-        "description": "Ariestar · via magpie",
-        "label": "Claude Haiku 5.5 · Command Code Plan",
-        "model": "commandcode-plan/claude-haiku-5-5[1m]"
-      },
-      {
-        "description": "Ariestar · via magpie",
-        "label": "Claude Haiku 4.5 · Command Code Plan",
-        "model": "commandcode-plan/claude-haiku-4-5-20251001"
-      },
-      {
-        "description": "Ariestar · via magpie",
-        "label": "GPT-6 Astra · Command Code Plan",
-        "model": "commandcode-plan/gpt-6-astra[1m]"
-      },
-      {
-        "description": "Ariestar · via magpie",
+        "description": "via magpie",
         "label": "GPT-6.2 Astra · Command Code Plan",
         "model": "commandcode-plan/gpt-6.2-astra[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
+        "description": "via magpie",
         "label": "GPT-6.2 Sol · Command Code Plan",
         "model": "commandcode-plan/gpt-6.2-sol[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "GPT-6.1 Sol · Command Code Plan",
-        "model": "commandcode-plan/gpt-6.1-sol[1m]"
+        "description": "via magpie",
+        "label": "Claude Fable 5.2 · Command Code Plan",
+        "model": "commandcode-plan/claude-fable-5-2[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
+        "description": "via magpie",
         "label": "GPT-6.1 Terra · Command Code Plan",
         "model": "commandcode-plan/gpt-6.1-terra[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "GPT-6 Sol · Command Code Plan",
-        "model": "commandcode-plan/gpt-6-sol[1m]"
+        "description": "via magpie",
+        "label": "Claude Haiku 5.5 · Command Code Plan",
+        "model": "commandcode-plan/claude-haiku-5-5[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
+        "description": "via magpie",
+        "label": "GPT-6.1 Sol · Command Code Plan",
+        "model": "commandcode-plan/gpt-6.1-sol[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 5.5 · Command Code Plan",
+        "model": "commandcode-plan/claude-sonnet-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5.5 · Command Code Plan",
+        "model": "commandcode-plan/claude-opus-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
         "label": "GPT-6 Luna · Command Code Plan",
         "model": "commandcode-plan/gpt-6-luna[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "GPT-5.6 Sol · Command Code Plan",
-        "model": "commandcode-plan/gpt-5.6-sol[1m]"
+        "description": "via magpie",
+        "label": "GPT-6 Sol · Command Code Plan",
+        "model": "commandcode-plan/gpt-6-sol[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
-        "label": "GPT-5.6 Terra · Command Code Plan",
-        "model": "commandcode-plan/gpt-5.6-terra[1m]"
+        "description": "via magpie",
+        "label": "GPT-6 Astra · Command Code Plan",
+        "model": "commandcode-plan/gpt-6-astra[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
+        "description": "via magpie",
+        "label": "Claude Fable 5.1 · Command Code Plan",
+        "model": "commandcode-plan/claude-fable-5-1[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5 · Command Code Plan",
+        "model": "commandcode-plan/claude-opus-5[1m]"
+      },
+      {
+        "description": "via magpie",
         "label": "GPT-5.6 Luna · Command Code Plan",
         "model": "commandcode-plan/gpt-5.6-luna[1m]"
       },
       {
-        "description": "Ariestar · via magpie",
+        "description": "via magpie",
+        "label": "GPT-5.6 Sol · Command Code Plan",
+        "model": "commandcode-plan/gpt-5.6-sol[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT-5.6 Terra · Command Code Plan",
+        "model": "commandcode-plan/gpt-5.6-terra[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 5 · Command Code Plan",
+        "model": "commandcode-plan/claude-sonnet-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Fable 5 · Command Code Plan",
+        "model": "commandcode-plan/claude-fable-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 4.8 · Command Code Plan",
+        "model": "commandcode-plan/claude-opus-4-8[1m]"
+      },
+      {
+        "description": "via magpie",
         "label": "GPT-5.5 · Command Code Plan",
         "model": "commandcode-plan/gpt-5.5"
       },
       {
-        "description": "Ariestar · via magpie",
+        "description": "via magpie",
+        "label": "Claude Opus 4.7 · Command Code Plan",
+        "model": "commandcode-plan/claude-opus-4-7[1m]"
+      },
+      {
+        "description": "via magpie",
         "label": "GPT-5.4 · Command Code Plan",
         "model": "commandcode-plan/gpt-5.4"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Ultimate · Qoder",
-        "model": "qoder/ultimate[1m]"
+        "description": "via magpie",
+        "label": "Claude Sonnet 4.6 · Command Code Plan",
+        "model": "commandcode-plan/claude-sonnet-4-6[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
+        "label": "Claude Haiku 4.5 · Command Code Plan",
+        "model": "commandcode-plan/claude-haiku-4-5-20251001"
+      },
+      {
+        "description": "via magpie",
         "label": "Fast · Qoder",
         "model": "qoder/fast[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "Efficient · Qoder",
         "model": "qoder/efficient"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
+        "label": "Ultimate · Qoder",
+        "model": "qoder/ultimate[1m]"
+      },
+      {
+        "description": "via magpie",
         "label": "Sonus · Qoder",
         "model": "qoder/smodel[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "Cantus · Qoder",
         "model": "qoder/cmodel[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "Qwen4-Max · Qoder",
         "model": "qoder/qmodel_latest[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "Qwen3.8-Max · Qoder",
         "model": "qoder/qmodel_38max[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "Qwen3.8-Flash · Qoder",
         "model": "qoder/qfmodel[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "MiniMax-M4 · Qoder",
         "model": "qoder/mmodel_latest[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "Step-5 · Qoder",
         "model": "qoder/jmodel[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "GLM-5.4 · Qoder",
         "model": "qoder/gmodel_latest[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "GLM-5.3 · Qoder",
         "model": "qoder/gmodel[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "GLM-5.3-Flash · Qoder",
         "model": "qoder/gfmodel[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "Kimi-K3.1-Pro · Qoder",
         "model": "qoder/kmodel_latest[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "Kimi-K2.8-Preview · Qoder",
         "model": "qoder/kmodel[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "DeepSeek-V4-Pro · Qoder",
         "model": "qoder/dmodel[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "DeepSeek-Flash · Qoder",
         "model": "qoder/dfmodel[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "MiniMax-M3.1-Flash · Qoder",
         "model": "qoder/mmodel[1m]"
       },
       {
-        "description": "019fe74b-3ecb-7217-aa10-a726815cd792 · via magpie",
-        "label": "Ultimate · Qoder CN",
-        "model": "qoder-cn/ultimate[1m]"
+        "description": "via magpie",
+        "label": "MiMo-V2.6-Pro · Qoder",
+        "model": "qoder/xmodel[1m]"
       },
       {
-        "description": "019fe74b-3ecb-7217-aa10-a726815cd792 · via magpie",
-        "label": "Performance · Qoder CN",
-        "model": "qoder-cn/performance[1m]"
-      },
-      {
-        "description": "019fe74b-3ecb-7217-aa10-a726815cd792 · via magpie",
+        "description": "via magpie",
         "label": "Efficient · Qoder CN",
         "model": "qoder-cn/efficient"
       },
       {
-        "description": "019fe74b-3ecb-7217-aa10-a726815cd792 · via magpie",
+        "description": "via magpie",
+        "label": "Ultimate · Qoder CN",
+        "model": "qoder-cn/ultimate[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Performance · Qoder CN",
+        "model": "qoder-cn/performance[1m]"
+      },
+      {
+        "description": "via magpie",
         "label": "Lite · Qoder CN",
         "model": "qoder-cn/lite"
       },
       {
-        "description": "3206434422 · via magpie",
+        "description": "via magpie",
         "label": "MiMo Pro · Xiaomi MiMo",
         "model": "mimo-app/mimo-pro[1m]"
       },
       {
-        "description": "3206434422 · via magpie",
+        "description": "via magpie",
         "label": "MiMo Flash · Xiaomi MiMo",
         "model": "mimo-app/mimo-flash[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Muse Ember · Cline",
-        "model": "cline/meta/muse-ember[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Claude Sonnet 5.5 · Cline",
-        "model": "cline/anthropic/claude-sonnet-5-5[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Gemini 4 Argon · Cline",
-        "model": "cline/google/gemini-4-argon[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Claude Opus 5.5 · Cline",
-        "model": "cline/anthropic/claude-opus-5-5[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "GPT 6 Astra · Cline",
-        "model": "cline/openai/gpt-6-astra[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "GPT 6.1 Sol · Cline",
-        "model": "cline/openai/gpt-6.1-sol[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Kimi K3 · Cline",
-        "model": "cline/moonshotai/kimi-k3[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Nemotron 3.5 Super Vl (free) · Cline",
-        "model": "cline/cline-free/nemotron-3.5-super-vl[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Nemotron 3.5 Lightning (free) · Cline",
-        "model": "cline/nvidia/nemotron-3.5-lightning-free"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Deepseek V4 Pro (ClinePass) · Cline",
-        "model": "cline/cline-pass/deepseek-v4-pro[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Deepseek V4.1 Flash 1017 (ClinePass) · Cline",
-        "model": "cline/cline-pass/deepseek-v4.1-flash-1017[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "GLM 5.3 (ClinePass) · Cline",
-        "model": "cline/cline-pass/glm-5.3[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "GLM 5.3 Flash (ClinePass) · Cline",
-        "model": "cline/cline-pass/glm-5.3-flash[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Muse Spark 1.3 Contributor (ClinePass) · Cline",
-        "model": "cline/cline-pass/muse-spark-1.3-contributor[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Kimi K3.1 Pro (ClinePass) · Cline",
-        "model": "cline/cline-pass/kimi-k3.1-pro[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Kimi K3 (ClinePass) · Cline",
-        "model": "cline/cline-pass/kimi-k3[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Qwen3.8 Max (ClinePass) · Cline",
-        "model": "cline/cline-pass/qwen3.8-max[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Minimax M3.1 Flash (ClinePass) · Cline",
-        "model": "cline/cline-pass/minimax-m3.1-flash[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Tinsel Alpha · Cline",
-        "model": "cline/stealth/tinsel-alpha[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "Qwen: Qwen4 35B A3B · Cline",
         "model": "cline/qwen/qwen4-35b-a3b[1m]"
       },
       {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Recursive: Flint Latest (free) · Cline",
-        "model": "cline/~recursive/flint-latest:free"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Recursive: Flint 1.1 (free) · Cline",
-        "model": "cline/recursive/flint-v1.1:free"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
-        "label": "Z.ai: GLM 5.4 · Cline",
-        "model": "cline/z-ai/glm-5.4[1m]"
-      },
-      {
-        "description": "1941137088@qq.com · via magpie",
+        "description": "via magpie",
         "label": "Amazon Ergo · Cline",
         "model": "cline/amazon/ergo-1.0[1m]"
       },
       {
-        "description": "API key · via magpie",
-        "label": "Big Pickle · OpenCode Zen Free",
-        "model": "opencode-zen-free/big-pickle"
+        "description": "via magpie",
+        "label": "ScaleDown: Toolcall (free) · Cline",
+        "model": "cline/scaledown/toolcall:free[1m]"
       },
       {
-        "description": "API key · via magpie",
-        "label": "MiMo-V2.6-Flash Free · OpenCode Zen Free",
-        "model": "opencode-zen-free/mimo-v2.6-flash-free"
+        "description": "via magpie",
+        "label": "StepFun: Step 5 · Cline",
+        "model": "cline/stepfun/step-5[1m]"
       },
       {
-        "description": "API key · via magpie",
-        "label": "DeepSeek V4.1 Flash Free · OpenCode Zen Free",
-        "model": "opencode-zen-free/deepseek-v4.1-flash-free"
+        "description": "via magpie",
+        "label": "MoonshotAI: Kimi Pro Latest · Cline",
+        "model": "cline/~moonshotai/kimi-pro-latest[1m]"
       },
       {
-        "description": "API key · via magpie",
-        "label": "Iceman Free · OpenCode Zen Free",
-        "model": "opencode-zen-free/iceman-free"
+        "description": "via magpie",
+        "label": "Z.ai: GLM 5.4 · Cline",
+        "model": "cline/z-ai/glm-5.4[1m]"
       },
       {
-        "description": "API key · via magpie",
-        "label": "Flint 40B Free · OpenCode Zen Free",
-        "model": "opencode-zen-free/flint-40b-free"
+        "description": "via magpie",
+        "label": "inclusionAI: LingSante 3.1 Air VL · Cline",
+        "model": "cline/inclusionai/lingsante-3.1-air-vl"
       },
       {
-        "description": "API key · via magpie",
-        "label": "Nemotron 3.5 Super VL Free · OpenCode Zen Free",
-        "model": "opencode-zen-free/nemotron-3.5-super-vl-free[1m]"
+        "description": "via magpie",
+        "label": "Muse Ember · Cline",
+        "model": "cline/meta/muse-ember[1m]"
       },
       {
-        "description": "API key · via magpie",
-        "label": "Nemotron 3.5 Lightning Free · OpenCode Zen Free",
-        "model": "opencode-zen-free/nemotron-3.5-lightning-free"
+        "description": "via magpie",
+        "label": "Kimi K3.1 Pro (ClinePass) · Cline",
+        "model": "cline/cline-pass/kimi-k3.1-pro[1m]"
       },
       {
-        "description": "API key · via magpie",
-        "label": "Hy4 flash Free · OpenCode Zen Free",
-        "model": "opencode-zen-free/hy4-flash-free"
+        "description": "via magpie",
+        "label": "Minimax M3.1 Flash (ClinePass) · Cline",
+        "model": "cline/cline-pass/minimax-m3.1-flash[1m]"
       },
       {
-        "description": "API key · via magpie",
-        "label": "Seaglass Alpha Free · OpenCode Zen Free",
-        "model": "opencode-zen-free/seaglass-alpha-free[1m]"
+        "description": "via magpie",
+        "label": "Deepseek V4.1 Flash 1017 (ClinePass) · Cline",
+        "model": "cline/cline-pass/deepseek-v4.1-flash-1017[1m]"
       },
       {
-        "description": "API key · via magpie",
+        "description": "via magpie",
+        "label": "Nemotron 3.5 Super Vl (free) · Cline",
+        "model": "cline/cline-free/nemotron-3.5-super-vl[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Gemini 4 Argon · Cline",
+        "model": "cline/google/gemini-4-argon[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT 6.1 Sol · Cline",
+        "model": "cline/openai/gpt-6.1-sol[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 5.5 · Cline",
+        "model": "cline/anthropic/claude-sonnet-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5.5 · Cline",
+        "model": "cline/anthropic/claude-opus-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GPT 6 Astra · Cline",
+        "model": "cline/openai/gpt-6-astra[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM 5.3 Flash (ClinePass) · Cline",
+        "model": "cline/cline-pass/glm-5.3-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM 5.3 (ClinePass) · Cline",
+        "model": "cline/cline-pass/glm-5.3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3.5 Lightning (free) · Cline",
+        "model": "cline/nvidia/nemotron-3.5-lightning-free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen3.8 Max (ClinePass) · Cline",
+        "model": "cline/cline-pass/qwen3.8-max[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K3 · Cline",
+        "model": "cline/moonshotai/kimi-k3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi K3 (ClinePass) · Cline",
+        "model": "cline/cline-pass/kimi-k3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Deepseek V4 Pro (ClinePass) · Cline",
+        "model": "cline/cline-pass/deepseek-v4-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Muse Ember 1.1 Free · OpenCode Zen Free",
+        "model": "opencode-zen-free/muse-ember-1.1-free[1m]"
+      },
+      {
+        "description": "via magpie",
         "label": "SubQ Savant 1.4 Free · OpenCode Zen Free",
         "model": "opencode-zen-free/subq-savant-1.4-free[1m]"
       },
       {
-        "description": "API key · via magpie",
-        "label": "Tinsel Alpha Free · OpenCode Zen Free",
-        "model": "opencode-zen-free/tinsel-alpha-free[1m]"
+        "description": "via magpie",
+        "label": "Seaglass Alpha Free · OpenCode Zen Free",
+        "model": "opencode-zen-free/seaglass-alpha-free[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Hy4 flash Free · OpenCode Zen Free",
+        "model": "opencode-zen-free/hy4-flash-free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Iceman Free · OpenCode Zen Free",
+        "model": "opencode-zen-free/iceman-free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Flint 40B Free · OpenCode Zen Free",
+        "model": "opencode-zen-free/flint-40b-free"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek V4.1 Flash Free · OpenCode Zen Free",
+        "model": "opencode-zen-free/deepseek-v4.1-flash-free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3.5 Super VL Free · OpenCode Zen Free",
+        "model": "opencode-zen-free/nemotron-3.5-super-vl-free[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiMo-V2.6-Flash Free · OpenCode Zen Free",
+        "model": "opencode-zen-free/mimo-v2.6-flash-free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Nemotron 3.5 Lightning Free · OpenCode Zen Free",
+        "model": "opencode-zen-free/nemotron-3.5-lightning-free"
+      },
+      {
+        "description": "via magpie",
+        "label": "Big Pickle · OpenCode Zen Free",
+        "model": "opencode-zen-free/big-pickle"
       }
     ]
   },
-  "model": "sonnet[1m]",
+  "model": "group/deepseek[1m]",
   "env": {
     "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "393216",
-    "CLAUDE_CODE_MODEL_CAPABILITIES": "group/deepseek=effort,xhigh_effort,max_effort;auto/gpt-6.2-astra=effort,xhigh_effort,max_effort;auto/gpt-6.2-sol=effort,xhigh_effort,max_effort;auto/gemini-4-hydrogen=effort,xhigh_effort;auto/ernie-5.5-flash-preview:free=effort;auto/claude-fable-5-2=effort,xhigh_effort,max_effort;auto/muse-ember=effort,xhigh_effort,max_effort;auto/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;auto/glm-5.3-flash=effort,xhigh_effort,max_effort;auto/claude-opus-4-5=effort;auto/claude-opus-4-6=effort,max_effort;auto/claude-opus-4-7=effort,xhigh_effort,max_effort;auto/gpt-6-astra=effort,xhigh_effort,max_effort;auto/gpt-6.1-sol=effort,xhigh_effort,max_effort;auto/minimax-m3.1-flash=effort,xhigh_effort,max_effort;auto/glm-5.2=effort,xhigh_effort,max_effort;auto/gpt-6.1-terra=effort,xhigh_effort,max_effort;auto/gpt-6-sol=effort,xhigh_effort,max_effort;auto/gpt-6-luna=effort,xhigh_effort,max_effort;auto/gpt-5.6-sol=effort,xhigh_effort,max_effort;auto/gpt-5.6-terra=effort,xhigh_effort,max_effort;auto/gpt-5.6-luna=effort,xhigh_effort,max_effort;auto/gpt-5.5=effort,xhigh_effort;auto/gpt-5.4=effort,xhigh_effort;auto/deepseek-v4.1-flash-free=effort,xhigh_effort,max_effort;auto/claude-fable-5=effort,xhigh_effort,max_effort;auto/claude-fable-5-1=effort,xhigh_effort,max_effort;auto/claude-haiku-5-5=effort,xhigh_effort,max_effort;auto/claude-opus-4-8=effort,xhigh_effort,max_effort;auto/claude-opus-5=effort,xhigh_effort,max_effort;auto/claude-opus-5-5=effort,xhigh_effort,max_effort;auto/claude-sonnet-4-6=effort,max_effort;auto/claude-sonnet-5=effort,xhigh_effort,max_effort;auto/claude-sonnet-5-5=effort,xhigh_effort,max_effort;auto/deepseek-v4-pro=effort;auto/gemini-3.8-flash=effort;auto/beam-free=effort,xhigh_effort,max_effort;auto/glm-5.3=effort,xhigh_effort,max_effort;auto/grok-4.7=effort,xhigh_effort;auto/muse-spark-1.3-contributor=effort,xhigh_effort;auto/kimi-k3=effort,xhigh_effort,max_effort;auto/mimo-v2.6-pro=effort,xhigh_effort,max_effort;auto/qwen3.8-max=effort,xhigh_effort;auto/glm-5.4=effort,xhigh_effort,max_effort;auto/auto=effort,xhigh_effort,max_effort;auto/hy4std=effort;auto/hy4flash-free=effort;auto/hy4flash=effort;auto/minimax-m4=effort,xhigh_effort,max_effort;auto/kimi-k3.1-pro=effort,xhigh_effort,max_effort;auto/gemini-4-argon=effort;auto/ultimate=effort,xhigh_effort,max_effort;auto/nemotron-3.5-lightning-free=effort;tinimodel/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;tinimodel/glm-5.3-flash=effort,xhigh_effort,max_effort;bai/minimax-m3.1-flash=effort,xhigh_effort,max_effort;bai/glm-5.2=effort,xhigh_effort,max_effort;bai/gpt-6.2-astra=effort,xhigh_effort,max_effort;bai/gpt-6.2-sol=effort,xhigh_effort,max_effort;bai/gpt-6.1-terra=effort,xhigh_effort,max_effort;bai/gpt-6.1-sol=effort,xhigh_effort,max_effort;bai/gpt-6-astra=effort,xhigh_effort,max_effort;bai/gpt-6-sol=effort,xhigh_effort,max_effort;bai/gpt-6-luna=effort,xhigh_effort,max_effort;bai/gpt-5.6-sol=effort,xhigh_effort,max_effort;bai/gpt-5.6-terra=effort,xhigh_effort,max_effort;bai/gpt-5.6-luna=effort,xhigh_effort,max_effort;bai/gpt-5.5=effort,xhigh_effort;bai/gpt-5.5-instant=effort;bai/gpt-5.4=effort,xhigh_effort;bai/gpt-5.2=effort,xhigh_effort;bai/gpt-5.4-pro=effort,xhigh_effort;bai/gpt-5.4-mini=effort,xhigh_effort;bai/gpt-5-mini=effort;bai/gpt-5.4-nano=effort,xhigh_effort;bai/gpt-5-nano=effort;cloudtop/gpt-5.6-terra=effort,xhigh_effort,max_effort;cloudtop/gpt-5.6-luna=effort,xhigh_effort,max_effort;cloudtop/gpt-5.5=effort,xhigh_effort;cloudtop/gpt-5.6-sol=effort,xhigh_effort,max_effort;evomap/evomap-glm-5.2=effort,xhigh_effort,max_effort;relay-1y/deepseek-v4.1-flash:1017=effort,xhigh_effort,max_effort;opencode-zen/deepseek-v4.1-flash-free=effort,xhigh_effort,max_effort;opencode-zen/claude-fable-5=effort,xhigh_effort,max_effort;opencode-zen/claude-fable-5-1=effort,xhigh_effort,max_effort;opencode-zen/claude-haiku-5-5=effort,xhigh_effort,max_effort;opencode-zen/claude-opus-4-5=effort;opencode-zen/claude-opus-4-6=effort,max_effort;opencode-zen/claude-opus-4-7=effort,xhigh_effort,max_effort;opencode-zen/claude-opus-4-8=effort,xhigh_effort,max_effort;opencode-zen/claude-opus-5=effort,xhigh_effort,max_effort;opencode-zen/claude-opus-5-5=effort,xhigh_effort,max_effort;opencode-zen/claude-sonnet-4-6=effort,max_effort;opencode-zen/claude-sonnet-5=effort,xhigh_effort,max_effort;opencode-zen/claude-sonnet-5-5=effort,xhigh_effort,max_effort;opencode-zen/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;opencode-zen/deepseek-v4-pro=effort,xhigh_effort,max_effort;opencode-zen/gemini-3.5-flash=effort;opencode-zen/gemini-3.5-flash-lite=effort;opencode-zen/gemini-3.6-flash=effort;opencode-zen/gemini-3.7-flash=effort;opencode-zen/gemini-3.8-flash=effort;kilo/baidu/ernie-5.5-flash-preview:free=effort;kilo/liquid/lfm-3-1.7b:free=effort;kilo/particle-ai/particle-1:free=effort,xhigh_effort,max_effort;kilo/nvidia/nemotron-3.5-super-vl:free=effort;kilo/nvidia/nemotron-3.5-lightning:free=effort;kilo/nvidia/nemotron-3-ultra-550b-a55b:free=effort;kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free=effort;kilo/reflection/beam-free=effort,xhigh_effort,max_effort;kilo/stealth/glyph-cluster=effort,xhigh_effort;opencode-go/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;opencode-go/deepseek-v4-pro=effort,xhigh_effort,max_effort;opencode-go/glm-5.3=effort,xhigh_effort,max_effort;opencode-go/grok-4.7=effort,xhigh_effort;opencode-go/muse-spark-1.2-contributor=effort,xhigh_effort;opencode-go/muse-spark-1.3-contributor=effort,xhigh_effort;opencode-go/glm-5.3-flash=effort,xhigh_effort,max_effort;opencode-go/gpt-5.6-luna=effort,xhigh_effort,max_effort;opencode-go/gpt-6-luna=effort,xhigh_effort,max_effort;opencode-go/claude-haiku-5-5=effort,xhigh_effort,max_effort;opencode-go/hy3=effort;opencode-go/hy4-preview=effort;opencode-go/kimi-k3=effort,xhigh_effort,max_effort;opencode-go/minimax-m3.1-flash=effort,xhigh_effort,max_effort;opencode-go/step-5-preview=effort;opencode-go/beam-free=effort,xhigh_effort,max_effort;opencode-go/qwen3.8-max=effort,xhigh_effort;opencode-go/qwen3.8-flash=effort,xhigh_effort;zq/deepseek-flash=effort,xhigh_effort,max_effort;grok/grok-4.7=effort,xhigh_effort;grok/grok-4.7@500k=effort,xhigh_effort;zcode/glm-5.4=effort,xhigh_effort,max_effort;zcode/glm-5.3-flash=effort,xhigh_effort,max_effort;zcode/glm-5.2=effort,xhigh_effort,max_effort;zcode/glm-5-turbo=effort;workbuddy/auto=effort,xhigh_effort,max_effort;workbuddy/hy4std=effort;workbuddy/hy4flash-free=effort;workbuddy/hy4flash=effort;workbuddy/minimax-m4=effort,xhigh_effort,max_effort;workbuddy/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;workbuddy/glm-5.4=effort,xhigh_effort,max_effort;workbuddy/glm-5.3-flash=effort,xhigh_effort,max_effort;workbuddy/space-bunny=effort,xhigh_effort,max_effort;workbuddy/minimax-m3.1-flash=effort,xhigh_effort,max_effort;workbuddy/kimi-k3.1-pro=effort,xhigh_effort,max_effort;workbuddy/kimi-k3-1=effort,xhigh_effort,max_effort;workbuddy/deepseek-v4-pro=effort,xhigh_effort;workbuddy/step-5=effort,xhigh_effort,max_effort;workbuddy/mimo-v2.6-pro=effort,xhigh_effort,max_effort;workbuddy-ai/max-model=effort,xhigh_effort,max_effort;workbuddy-ai/hy4std=effort;workbuddy-ai/hy4flash=effort;workbuddy-ai/hy4flash-free=effort;workbuddy-ai/minimax-m4=effort,xhigh_effort,max_effort;workbuddy-ai/deepseek-v4.1-flash-sg=effort,xhigh_effort,max_effort;workbuddy-ai/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.2-astra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6-astra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.2-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.1-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.1-terra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6-luna=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-5.6-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-5.6-terra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-5.6-luna=effort,xhigh_effort,max_effort;workbuddy-ai/grok-4.7=effort,xhigh_effort",
+    "CLAUDE_CODE_MODEL_CAPABILITIES": "group/deepseek=effort,xhigh_effort,max_effort;auto/gpt-6.2-astra=effort,xhigh_effort,max_effort;auto/gpt-6.2-sol=effort,xhigh_effort,max_effort;auto/qwen4-max=effort,xhigh_effort;auto/gemini-4-hydrogen=effort,xhigh_effort;auto/ernie-5.5-flash-preview:free=effort;auto/claude-fable-5-2=effort,xhigh_effort,max_effort;auto/muse-ember=effort,xhigh_effort,max_effort;auto/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;auto/glm-5.3-flash=effort,xhigh_effort,max_effort;auto/claude-opus-4-7=effort,xhigh_effort,max_effort;auto/gpt-6-astra=effort,xhigh_effort,max_effort;auto/gpt-6.1-sol=effort,xhigh_effort,max_effort;auto/minimax-m3.1-flash=effort,xhigh_effort,max_effort;auto/glm-5.2=effort,xhigh_effort,max_effort;auto/gpt-6.1-terra=effort,xhigh_effort,max_effort;auto/gpt-6-sol=effort,xhigh_effort,max_effort;auto/gpt-6-luna=effort,xhigh_effort,max_effort;auto/gpt-5.6-sol=effort,xhigh_effort,max_effort;auto/gpt-5.6-terra=effort,xhigh_effort,max_effort;auto/gpt-5.6-luna=effort,xhigh_effort,max_effort;auto/gpt-5.5=effort,xhigh_effort;auto/gpt-5.4=effort,xhigh_effort;auto/gpt-5.4-mini=effort,xhigh_effort;auto/gpt-5.4-nano=effort,xhigh_effort;auto/deepseek-v4.1-flash-free=effort,xhigh_effort,max_effort;auto/claude-fable-5-1=effort,xhigh_effort,max_effort;auto/claude-haiku-5-5=effort,xhigh_effort,max_effort;auto/claude-opus-5-5=effort,xhigh_effort,max_effort;auto/claude-sonnet-5-5=effort,xhigh_effort,max_effort;auto/deepseek-v4-pro=effort;auto/gemini-3.8-flash=effort;auto/gemini-4-argon=effort;auto/glm-5.3=effort,xhigh_effort,max_effort;auto/grok-4.7=effort,xhigh_effort;auto/kimi-k3=effort,xhigh_effort,max_effort;auto/mimo-v2.6-pro=effort,xhigh_effort,max_effort;auto/qwen3.8-max=effort,xhigh_effort;auto/kimi-k3.1-pro=effort,xhigh_effort,max_effort;auto/glm-5.4=effort,xhigh_effort,max_effort;auto/auto=effort,xhigh_effort,max_effort;auto/hy4std=effort;auto/hy4flash-free=effort;auto/hy4flash=effort;auto/minimax-m4=effort,xhigh_effort,max_effort;auto/step-5=effort,xhigh_effort,max_effort;auto/ultimate=effort,xhigh_effort,max_effort;auto/nemotron-3.5-lightning-free=effort;tinimodel/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;tinimodel/glm-5.3-flash=effort,xhigh_effort,max_effort;bai/minimax-m3.1-flash=effort,xhigh_effort,max_effort;bai/glm-5.2=effort,xhigh_effort,max_effort;bai/gpt-6.2-astra=effort,xhigh_effort,max_effort;bai/gpt-6.2-sol=effort,xhigh_effort,max_effort;bai/gpt-6.1-terra=effort,xhigh_effort,max_effort;bai/gpt-6.1-sol=effort,xhigh_effort,max_effort;bai/gpt-6-astra=effort,xhigh_effort,max_effort;bai/gpt-6-sol=effort,xhigh_effort,max_effort;bai/gpt-6-luna=effort,xhigh_effort,max_effort;bai/gpt-5.6-sol=effort,xhigh_effort,max_effort;bai/gpt-5.6-terra=effort,xhigh_effort,max_effort;bai/gpt-5.6-luna=effort,xhigh_effort,max_effort;bai/gpt-5.5=effort,xhigh_effort;bai/gpt-5.5-instant=effort;bai/gpt-5.4=effort,xhigh_effort;bai/gpt-5.2=effort,xhigh_effort;bai/gpt-5.4-pro=effort,xhigh_effort;bai/gpt-5.4-mini=effort,xhigh_effort;bai/gpt-5-mini=effort;bai/gpt-5.4-nano=effort,xhigh_effort;bai/gpt-5-nano=effort;cloudtop/gpt-5.6-terra=effort,xhigh_effort,max_effort;cloudtop/gpt-5.6-luna=effort,xhigh_effort,max_effort;cloudtop/gpt-5.5=effort,xhigh_effort;cloudtop/gpt-5.6-sol=effort,xhigh_effort,max_effort;evomap/evomap-glm-5.2=effort,xhigh_effort,max_effort;relay-1y/deepseek-v4.1-flash:1017=effort,xhigh_effort,max_effort;opencode-zen/deepseek-v4.1-flash-free=effort,xhigh_effort,max_effort;opencode-zen/claude-fable-5-1=effort,xhigh_effort,max_effort;opencode-zen/claude-haiku-5-5=effort,xhigh_effort,max_effort;opencode-zen/claude-opus-5-5=effort,xhigh_effort,max_effort;opencode-zen/claude-sonnet-5-5=effort,xhigh_effort,max_effort;opencode-zen/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;opencode-zen/deepseek-v4-pro=effort,xhigh_effort,max_effort;opencode-zen/gemini-3.5-flash-lite=effort;opencode-zen/gemini-3.8-flash=effort;opencode-zen/gemini-4-argon=effort;opencode-zen/glm-5.3=effort,xhigh_effort,max_effort;opencode-zen/glm-5.3-flash=effort,xhigh_effort,max_effort;opencode-zen/gpt-5.3-codex=effort,xhigh_effort;opencode-zen/gpt-5.3-codex-spark=effort,xhigh_effort;opencode-zen/gpt-5.4-mini=effort,xhigh_effort;opencode-zen/gpt-5.4-nano=effort,xhigh_effort;opencode-zen/gpt-5.5=effort,xhigh_effort;opencode-zen/gpt-5.5-pro=effort,xhigh_effort;opencode-zen/gpt-6-astra=effort,xhigh_effort,max_effort;opencode-zen/gpt-6.1-sol=effort,xhigh_effort,max_effort;opencode-zen/gpt-6-luna=effort,xhigh_effort,max_effort;kilo/baidu/ernie-5.5-flash-preview:free=effort;kilo/liquid/lfm-3-1.7b:free=effort;kilo/particle-ai/particle-1:free=effort,xhigh_effort,max_effort;kilo/nvidia/nemotron-3.5-super-vl:free=effort;kilo/nvidia/nemotron-3.5-lightning:free=effort;kilo/nvidia/nemotron-3-ultra-550b-a55b:free=effort;kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free=effort;kilo/reflection/beam-free=effort,xhigh_effort,max_effort;kilo/stealth/glyph-cluster=effort,xhigh_effort;opencode-go/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;opencode-go/deepseek-v4-pro=effort,xhigh_effort,max_effort;opencode-go/glm-5.3=effort,xhigh_effort,max_effort;opencode-go/grok-4.7=effort,xhigh_effort;opencode-go/muse-spark-1.2-contributor=effort,xhigh_effort;opencode-go/muse-spark-1.3-contributor=effort,xhigh_effort;opencode-go/glm-5.3-flash=effort,xhigh_effort,max_effort;opencode-go/gpt-5.6-luna=effort,xhigh_effort,max_effort;opencode-go/gpt-6-luna=effort,xhigh_effort,max_effort;opencode-go/claude-haiku-5-5=effort,xhigh_effort,max_effort;opencode-go/kimi-k3=effort,xhigh_effort,max_effort;opencode-go/minimax-m3.1-flash=effort,xhigh_effort,max_effort;opencode-go/qwen3.8-max=effort,xhigh_effort;opencode-go/qwen3.8-flash=effort,xhigh_effort;opencode-go/kimi-k3.1-pro=effort,xhigh_effort,max_effort;opencode-go/gemini-4-argon=effort;opencode-go/hy4=effort;opencode-go/qwen4-max=effort,xhigh_effort;zq/deepseek-flash=effort,xhigh_effort,max_effort;grok/grok-4.7=effort,xhigh_effort;grok/grok-4.7@500k=effort,xhigh_effort;zcode/glm-5.4=effort,xhigh_effort,max_effort;zcode/glm-5.3-flash=effort,xhigh_effort,max_effort;zcode/glm-5.2=effort,xhigh_effort,max_effort;zcode/glm-5-turbo=effort;workbuddy/auto=effort,xhigh_effort,max_effort;workbuddy/hy4std=effort;workbuddy/hy4flash-free=effort;workbuddy/hy4flash=effort;workbuddy/minimax-m4=effort,xhigh_effort,max_effort;workbuddy/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;workbuddy/glm-5.4=effort,xhigh_effort,max_effort;workbuddy/glm-5.3-flash=effort,xhigh_effort,max_effort;workbuddy/space-bunny=effort,xhigh_effort,max_effort;workbuddy/minimax-m3.1-flash=effort,xhigh_effort,max_effort;workbuddy/kimi-k3.1-pro=effort,xhigh_effort,max_effort;workbuddy/kimi-k3-1=effort,xhigh_effort,max_effort;workbuddy/deepseek-v4-pro=effort,xhigh_effort;workbuddy/step-5=effort,xhigh_effort,max_effort;workbuddy/mimo-v2.6-pro=effort,xhigh_effort,max_effort;workbuddy-ai/max-model=effort,xhigh_effort,max_effort;workbuddy-ai/hy4std=effort;workbuddy-ai/hy4flash=effort;workbuddy-ai/hy4flash-free=effort;workbuddy-ai/minimax-m4=effort,xhigh_effort,max_effort;workbuddy-ai/deepseek-v4.1-flash-sg=effort,xhigh_effort,max_effort;workbuddy-ai/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.2-astra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6-astra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.2-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.1-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.1-terra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6-luna=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-5.6-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-5.6-terra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-5.6-luna=effort,xhigh_effort,max_effort;workbuddy-ai/grok-4.7=effort,xhigh_effort;workbuddy-ai/gemini-3.8-flash=effort;workbuddy-ai/gemini-4-hydrogen=effort,xhigh_effort;workbuddy-ai/gemini-4-argon=effort;workbuddy-ai/glm-5.4=effort,xhigh_effort,max_effort",
     "ENABLE_TOOL_SEARCH": "true",
     "CLAUDE_CODE_AUTO_MODE_SERVER": "0",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "group/deepseek[1m]",
@@ -1429,7 +1394,8 @@
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "group/deepseek[1m]",
     "ANTHROPIC_SMALL_FAST_MODEL": "group/deepseek[1m]",
     "ANTHROPIC_AUTH_TOKEN": "magpie",
-    "ANTHROPIC_BASE_URL": "http://127.0.0.1:3425"
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:18787/bili/http://127.0.0.1:3425",
+    "DISABLE_AUTO_COMPACT": "0"
   },
   "hooks": {
     "PreToolUse": [
@@ -1439,6 +1405,26 @@
           {
             "type": "command",
             "command": "rtk hook claude"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node D:/Workspace/Apps/Scoop/persist/nodejs-lts/bin/node_modules/billion-context/dist/claude-native-bootstrap.js"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node D:/Workspace/Apps/Scoop/persist/nodejs-lts/bin/node_modules/billion-context/dist/claude-subagent-hook.js"
           }
         ]
       }
