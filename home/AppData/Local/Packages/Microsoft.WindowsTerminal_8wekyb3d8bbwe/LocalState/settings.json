@@ -68,6 +68,18 @@
                 "icon": "\ue70f",
                 "name": "brush",
                 "startingDirectory": "%USERPROFILE%"
+            },
+            {
+                "guid": "{3fd328da-897b-5896-911d-54bec22ab520}",
+                "hidden": false,
+                "name": "Developer Command Prompt for VS 2022 (10)",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{e070bbcf-94bf-5bec-a17f-0ba732380303}",
+                "hidden": false,
+                "name": "Developer PowerShell for VS 2022 (10)",
+                "source": "Windows.Terminal.VisualStudio"
             }
         ]
     },
