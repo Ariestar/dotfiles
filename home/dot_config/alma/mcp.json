@@ -1,7 +1,0 @@
-{
-  "mcpServers": {
-    "magpie": {
-      "url": "http://127.0.0.1:3425/mcp/magpie/hub/alma"
-    }
-  }
-}

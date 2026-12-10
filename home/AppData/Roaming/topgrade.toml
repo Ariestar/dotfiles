@@ -23,8 +23,9 @@
 
 # Disable specific steps - same options as the command line flag
 # containers: Docker daemon often not running; typst: scoop-managed, its
-# self-updater bypasses scoop and hits the anonymous GitHub API rate limit.
-disable = ["containers", "typst"]
+# self-updater bypasses scoop and hits the anonymous GitHub API rate limit;
+# tailscale: scoop-managed, its updater requires Administrator and bypasses scoop.
+disable = ["containers", "typst", "tailscale"]
 
 # Ignore failures for these steps
 # ignore_failures = ["powershell"]
