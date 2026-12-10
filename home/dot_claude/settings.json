@@ -1,4 +1,9 @@
 {
+  "effortLevel": "xhigh",
+  "statusLine": {
+    "command": "D:/Workspace/Apps/Scoop/apps/magpie-ai/current/magpie.exe statusline",
+    "type": "command"
+  },
   "permissions": {
     "deny": [
       "Artifact"
@@ -10,6 +15,11 @@
         "description": "via magpie",
         "label": "deepseek · routing group",
         "model": "group/deepseek[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "m4 · routing group",
+        "model": "group/group[1m]"
       },
       {
         "description": "via magpie",
@@ -33,7 +43,7 @@
       },
       {
         "description": "via magpie",
-        "label": "ERNIE-5.5-Flash-Preview · routing group",
+        "label": "ERNIE 5.5 Flash Preview · routing group",
         "model": "auto/ernie-5.5-flash-preview:free[1m]"
       },
       {
@@ -48,13 +58,18 @@
       },
       {
         "description": "via magpie",
-        "label": "DeepSeek V4.1 Flash · routing group",
-        "model": "auto/deepseek-v4.1-flash[1m]"
+        "label": "Claude Haiku 5.5 · routing group",
+        "model": "auto/claude-haiku-5-5[1m]"
       },
       {
         "description": "via magpie",
-        "label": "GLM-5.3-Flash · routing group",
-        "model": "auto/glm-5.3-flash[1m]"
+        "label": "Claude Opus 5.5 · routing group",
+        "model": "auto/claude-opus-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Sonnet 5.5 · routing group",
+        "model": "auto/claude-sonnet-5-5[1m]"
       },
       {
         "description": "via magpie",
@@ -158,18 +173,8 @@
       },
       {
         "description": "via magpie",
-        "label": "Claude Haiku 5.5 · routing group",
-        "model": "auto/claude-haiku-5-5[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Opus 5.5 · routing group",
-        "model": "auto/claude-opus-5-5[1m]"
-      },
-      {
-        "description": "via magpie",
-        "label": "Claude Sonnet 5.5 · routing group",
-        "model": "auto/claude-sonnet-5-5[1m]"
+        "label": "DeepSeek V4.1 Flash · routing group",
+        "model": "auto/deepseek-v4.1-flash[1m]"
       },
       {
         "description": "via magpie",
@@ -190,6 +195,11 @@
         "description": "via magpie",
         "label": "GLM-5.3 · routing group",
         "model": "auto/glm-5.3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3-Flash · routing group",
+        "model": "auto/glm-5.3-flash[1m]"
       },
       {
         "description": "via magpie",
@@ -218,13 +228,13 @@
       },
       {
         "description": "via magpie",
-        "label": "GLM-5.4 · routing group",
-        "model": "auto/glm-5.4[1m]"
+        "label": "Auto · routing group",
+        "model": "auto/auto"
       },
       {
         "description": "via magpie",
-        "label": "Auto · routing group",
-        "model": "auto/auto"
+        "label": "GLM-5.4 · routing group",
+        "model": "auto/glm-5.4[1m]"
       },
       {
         "description": "via magpie",
@@ -268,13 +278,18 @@
       },
       {
         "description": "via magpie",
-        "label": "DeepSeek V4.1 Flash · tinimodel",
-        "model": "tinimodel/deepseek-v4.1-flash[1m]"
+        "label": "Claude Haiku 5.5 · tinimodel",
+        "model": "tinimodel/claude-haiku-5-5[1m]"
       },
       {
         "description": "via magpie",
-        "label": "GLM-5.3-Flash · tinimodel",
-        "model": "tinimodel/glm-5.3-flash[1m]"
+        "label": "Claude Sonnet 5.5 · tinimodel",
+        "model": "tinimodel/claude-sonnet-5-5[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Claude Opus 5.5 · tinimodel",
+        "model": "tinimodel/claude-opus-5-5[1m]"
       },
       {
         "description": "via magpie",
@@ -748,6 +763,11 @@
       },
       {
         "description": "via magpie",
+        "label": "Auto · Kiro",
+        "model": "kiro/auto"
+      },
+      {
+        "description": "via magpie",
         "label": "GLM-5.4 · ZCode",
         "model": "zcode/GLM-5.4"
       },
@@ -933,7 +953,7 @@
       },
       {
         "description": "via magpie",
-        "label": "Auto · WorkBuddy AI",
+        "label": "Fast · WorkBuddy AI",
         "model": "workbuddy-ai/auto"
       },
       {
@@ -1338,6 +1358,11 @@
       },
       {
         "description": "via magpie",
+        "label": "Flint 1.1 Free · OpenCode Zen Free",
+        "model": "opencode-zen-free/flint-v1.1-free"
+      },
+      {
+        "description": "via magpie",
         "label": "Seaglass Alpha Free · OpenCode Zen Free",
         "model": "opencode-zen-free/seaglass-alpha-free[1m]"
       },
@@ -1350,11 +1375,6 @@
         "description": "via magpie",
         "label": "Iceman Free · OpenCode Zen Free",
         "model": "opencode-zen-free/iceman-free"
-      },
-      {
-        "description": "via magpie",
-        "label": "Flint 40B Free · OpenCode Zen Free",
-        "model": "opencode-zen-free/flint-40b-free"
       },
       {
         "description": "via magpie",
@@ -1380,13 +1400,73 @@
         "description": "via magpie",
         "label": "Big Pickle · OpenCode Zen Free",
         "model": "opencode-zen-free/big-pickle"
+      },
+      {
+        "description": "via magpie",
+        "label": "MiniMax-M4 · 商汤小浣熊",
+        "model": "raccoon/sn-minimax-m4[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Qwen4-Max · 商汤小浣熊",
+        "model": "raccoon/sn-qwen4-max[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Kimi-K3.1-Pro · 商汤小浣熊",
+        "model": "raccoon/sn-kimi-k3-1-pro[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "DeepSeek-V4.1-Flash-1017 · 商汤小浣熊",
+        "model": "raccoon/sn-deepseek-v4-1-flash-1017[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3-Flash · 商汤小浣熊",
+        "model": "raccoon/sn-glm-5-3-flash[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "GLM-5.3 · 商汤小浣熊",
+        "model": "raccoon/sn-glm-5-3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Raccoon-Work · 商汤小浣熊",
+        "model": "raccoon/raccoon-090dd3[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Raccoon-Work-260817-A · 商汤小浣熊",
+        "model": "raccoon/raccoon-19b265[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "Raccoon-Work-260817-B · 商汤小浣熊",
+        "model": "raccoon/raccoon-405a1c[1m]"
+      },
+      {
+        "description": "via magpie",
+        "label": "SenseNova-6.8-Flash · 商汤小浣熊",
+        "model": "raccoon/sn-sensenova-6-8-flash"
+      },
+      {
+        "description": "via magpie",
+        "label": "SenseNova-6.8-Flash-Lite · 商汤小浣熊",
+        "model": "raccoon/sn-sensenova-6-8-flash-lite"
+      },
+      {
+        "description": "via magpie",
+        "label": "Raccoon Chat (默认) · 商汤小浣熊",
+        "model": "raccoon/raccoon-chat-ml-5-5"
       }
     ]
   },
   "model": "group/deepseek[1m]",
   "env": {
     "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "393216",
-    "CLAUDE_CODE_MODEL_CAPABILITIES": "group/deepseek=effort,xhigh_effort,max_effort;auto/gpt-6.2-astra=effort,xhigh_effort,max_effort;auto/gpt-6.2-sol=effort,xhigh_effort,max_effort;auto/qwen4-max=effort,xhigh_effort;auto/gemini-4-hydrogen=effort,xhigh_effort;auto/ernie-5.5-flash-preview:free=effort;auto/claude-fable-5-2=effort,xhigh_effort,max_effort;auto/muse-ember=effort,xhigh_effort,max_effort;auto/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;auto/glm-5.3-flash=effort,xhigh_effort,max_effort;auto/claude-opus-4-7=effort,xhigh_effort,max_effort;auto/gpt-6-astra=effort,xhigh_effort,max_effort;auto/gpt-6.1-sol=effort,xhigh_effort,max_effort;auto/minimax-m3.1-flash=effort,xhigh_effort,max_effort;auto/glm-5.2=effort,xhigh_effort,max_effort;auto/gpt-6.1-terra=effort,xhigh_effort,max_effort;auto/gpt-6-sol=effort,xhigh_effort,max_effort;auto/gpt-6-luna=effort,xhigh_effort,max_effort;auto/gpt-5.6-sol=effort,xhigh_effort,max_effort;auto/gpt-5.6-terra=effort,xhigh_effort,max_effort;auto/gpt-5.6-luna=effort,xhigh_effort,max_effort;auto/gpt-5.5=effort,xhigh_effort;auto/gpt-5.4=effort,xhigh_effort;auto/gpt-5.4-mini=effort,xhigh_effort;auto/gpt-5.4-nano=effort,xhigh_effort;auto/deepseek-v4.1-flash-free=effort,xhigh_effort,max_effort;auto/claude-fable-5-1=effort,xhigh_effort,max_effort;auto/claude-haiku-5-5=effort,xhigh_effort,max_effort;auto/claude-opus-5-5=effort,xhigh_effort,max_effort;auto/claude-sonnet-5-5=effort,xhigh_effort,max_effort;auto/deepseek-v4-pro=effort;auto/gemini-3.8-flash=effort;auto/gemini-4-argon=effort;auto/glm-5.3=effort,xhigh_effort,max_effort;auto/grok-4.7=effort,xhigh_effort;auto/kimi-k3=effort,xhigh_effort,max_effort;auto/mimo-v2.6-pro=effort,xhigh_effort,max_effort;auto/qwen3.8-max=effort,xhigh_effort;auto/kimi-k3.1-pro=effort,xhigh_effort,max_effort;auto/glm-5.4=effort,xhigh_effort,max_effort;auto/auto=effort,xhigh_effort,max_effort;auto/hy4std=effort;auto/hy4flash-free=effort;auto/hy4flash=effort;auto/minimax-m4=effort,xhigh_effort,max_effort;auto/step-5=effort,xhigh_effort,max_effort;auto/ultimate=effort,xhigh_effort,max_effort;auto/nemotron-3.5-lightning-free=effort;tinimodel/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;tinimodel/glm-5.3-flash=effort,xhigh_effort,max_effort;bai/minimax-m3.1-flash=effort,xhigh_effort,max_effort;bai/glm-5.2=effort,xhigh_effort,max_effort;bai/gpt-6.2-astra=effort,xhigh_effort,max_effort;bai/gpt-6.2-sol=effort,xhigh_effort,max_effort;bai/gpt-6.1-terra=effort,xhigh_effort,max_effort;bai/gpt-6.1-sol=effort,xhigh_effort,max_effort;bai/gpt-6-astra=effort,xhigh_effort,max_effort;bai/gpt-6-sol=effort,xhigh_effort,max_effort;bai/gpt-6-luna=effort,xhigh_effort,max_effort;bai/gpt-5.6-sol=effort,xhigh_effort,max_effort;bai/gpt-5.6-terra=effort,xhigh_effort,max_effort;bai/gpt-5.6-luna=effort,xhigh_effort,max_effort;bai/gpt-5.5=effort,xhigh_effort;bai/gpt-5.5-instant=effort;bai/gpt-5.4=effort,xhigh_effort;bai/gpt-5.2=effort,xhigh_effort;bai/gpt-5.4-pro=effort,xhigh_effort;bai/gpt-5.4-mini=effort,xhigh_effort;bai/gpt-5-mini=effort;bai/gpt-5.4-nano=effort,xhigh_effort;bai/gpt-5-nano=effort;cloudtop/gpt-5.6-terra=effort,xhigh_effort,max_effort;cloudtop/gpt-5.6-luna=effort,xhigh_effort,max_effort;cloudtop/gpt-5.5=effort,xhigh_effort;cloudtop/gpt-5.6-sol=effort,xhigh_effort,max_effort;evomap/evomap-glm-5.2=effort,xhigh_effort,max_effort;relay-1y/deepseek-v4.1-flash:1017=effort,xhigh_effort,max_effort;opencode-zen/deepseek-v4.1-flash-free=effort,xhigh_effort,max_effort;opencode-zen/claude-fable-5-1=effort,xhigh_effort,max_effort;opencode-zen/claude-haiku-5-5=effort,xhigh_effort,max_effort;opencode-zen/claude-opus-5-5=effort,xhigh_effort,max_effort;opencode-zen/claude-sonnet-5-5=effort,xhigh_effort,max_effort;opencode-zen/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;opencode-zen/deepseek-v4-pro=effort,xhigh_effort,max_effort;opencode-zen/gemini-3.5-flash-lite=effort;opencode-zen/gemini-3.8-flash=effort;opencode-zen/gemini-4-argon=effort;opencode-zen/glm-5.3=effort,xhigh_effort,max_effort;opencode-zen/glm-5.3-flash=effort,xhigh_effort,max_effort;opencode-zen/gpt-5.3-codex=effort,xhigh_effort;opencode-zen/gpt-5.3-codex-spark=effort,xhigh_effort;opencode-zen/gpt-5.4-mini=effort,xhigh_effort;opencode-zen/gpt-5.4-nano=effort,xhigh_effort;opencode-zen/gpt-5.5=effort,xhigh_effort;opencode-zen/gpt-5.5-pro=effort,xhigh_effort;opencode-zen/gpt-6-astra=effort,xhigh_effort,max_effort;opencode-zen/gpt-6.1-sol=effort,xhigh_effort,max_effort;opencode-zen/gpt-6-luna=effort,xhigh_effort,max_effort;kilo/baidu/ernie-5.5-flash-preview:free=effort;kilo/liquid/lfm-3-1.7b:free=effort;kilo/particle-ai/particle-1:free=effort,xhigh_effort,max_effort;kilo/nvidia/nemotron-3.5-super-vl:free=effort;kilo/nvidia/nemotron-3.5-lightning:free=effort;kilo/nvidia/nemotron-3-ultra-550b-a55b:free=effort;kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free=effort;kilo/reflection/beam-free=effort,xhigh_effort,max_effort;kilo/stealth/glyph-cluster=effort,xhigh_effort;opencode-go/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;opencode-go/deepseek-v4-pro=effort,xhigh_effort,max_effort;opencode-go/glm-5.3=effort,xhigh_effort,max_effort;opencode-go/grok-4.7=effort,xhigh_effort;opencode-go/muse-spark-1.2-contributor=effort,xhigh_effort;opencode-go/muse-spark-1.3-contributor=effort,xhigh_effort;opencode-go/glm-5.3-flash=effort,xhigh_effort,max_effort;opencode-go/gpt-5.6-luna=effort,xhigh_effort,max_effort;opencode-go/gpt-6-luna=effort,xhigh_effort,max_effort;opencode-go/claude-haiku-5-5=effort,xhigh_effort,max_effort;opencode-go/kimi-k3=effort,xhigh_effort,max_effort;opencode-go/minimax-m3.1-flash=effort,xhigh_effort,max_effort;opencode-go/qwen3.8-max=effort,xhigh_effort;opencode-go/qwen3.8-flash=effort,xhigh_effort;opencode-go/kimi-k3.1-pro=effort,xhigh_effort,max_effort;opencode-go/gemini-4-argon=effort;opencode-go/hy4=effort;opencode-go/qwen4-max=effort,xhigh_effort;zq/deepseek-flash=effort,xhigh_effort,max_effort;grok/grok-4.7=effort,xhigh_effort;grok/grok-4.7@500k=effort,xhigh_effort;zcode/glm-5.4=effort,xhigh_effort,max_effort;zcode/glm-5.3-flash=effort,xhigh_effort,max_effort;zcode/glm-5.2=effort,xhigh_effort,max_effort;zcode/glm-5-turbo=effort;workbuddy/auto=effort,xhigh_effort,max_effort;workbuddy/hy4std=effort;workbuddy/hy4flash-free=effort;workbuddy/hy4flash=effort;workbuddy/minimax-m4=effort,xhigh_effort,max_effort;workbuddy/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;workbuddy/glm-5.4=effort,xhigh_effort,max_effort;workbuddy/glm-5.3-flash=effort,xhigh_effort,max_effort;workbuddy/space-bunny=effort,xhigh_effort,max_effort;workbuddy/minimax-m3.1-flash=effort,xhigh_effort,max_effort;workbuddy/kimi-k3.1-pro=effort,xhigh_effort,max_effort;workbuddy/kimi-k3-1=effort,xhigh_effort,max_effort;workbuddy/deepseek-v4-pro=effort,xhigh_effort;workbuddy/step-5=effort,xhigh_effort,max_effort;workbuddy/mimo-v2.6-pro=effort,xhigh_effort,max_effort;workbuddy-ai/max-model=effort,xhigh_effort,max_effort;workbuddy-ai/hy4std=effort;workbuddy-ai/hy4flash=effort;workbuddy-ai/hy4flash-free=effort;workbuddy-ai/minimax-m4=effort,xhigh_effort,max_effort;workbuddy-ai/deepseek-v4.1-flash-sg=effort,xhigh_effort,max_effort;workbuddy-ai/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.2-astra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6-astra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.2-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.1-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.1-terra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6-luna=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-5.6-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-5.6-terra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-5.6-luna=effort,xhigh_effort,max_effort;workbuddy-ai/grok-4.7=effort,xhigh_effort;workbuddy-ai/gemini-3.8-flash=effort;workbuddy-ai/gemini-4-hydrogen=effort,xhigh_effort;workbuddy-ai/gemini-4-argon=effort;workbuddy-ai/glm-5.4=effort,xhigh_effort,max_effort",
+    "CLAUDE_CODE_MODEL_CAPABILITIES": "group/deepseek=effort,xhigh_effort,max_effort;group/group=effort,xhigh_effort,max_effort;auto/gpt-6.2-astra=effort,xhigh_effort,max_effort;auto/gpt-6.2-sol=effort,xhigh_effort,max_effort;auto/qwen4-max=effort,xhigh_effort;auto/gemini-4-hydrogen=effort,xhigh_effort;auto/ernie-5.5-flash-preview:free=effort;auto/claude-fable-5-2=effort,xhigh_effort,max_effort;auto/muse-ember=effort,xhigh_effort,max_effort;auto/claude-haiku-5-5=effort,xhigh_effort,max_effort;auto/claude-opus-5-5=effort,xhigh_effort,max_effort;auto/claude-sonnet-5-5=effort,xhigh_effort,max_effort;auto/claude-opus-4-7=effort,xhigh_effort,max_effort;auto/gpt-6-astra=effort,xhigh_effort,max_effort;auto/gpt-6.1-sol=effort,xhigh_effort,max_effort;auto/minimax-m3.1-flash=effort,xhigh_effort,max_effort;auto/glm-5.2=effort,xhigh_effort,max_effort;auto/gpt-6.1-terra=effort,xhigh_effort,max_effort;auto/gpt-6-sol=effort,xhigh_effort,max_effort;auto/gpt-6-luna=effort,xhigh_effort,max_effort;auto/gpt-5.6-sol=effort,xhigh_effort,max_effort;auto/gpt-5.6-terra=effort,xhigh_effort,max_effort;auto/gpt-5.6-luna=effort,xhigh_effort,max_effort;auto/gpt-5.5=effort,xhigh_effort;auto/gpt-5.4=effort,xhigh_effort;auto/gpt-5.4-mini=effort,xhigh_effort;auto/gpt-5.4-nano=effort,xhigh_effort;auto/deepseek-v4.1-flash-free=effort,xhigh_effort,max_effort;auto/claude-fable-5-1=effort,xhigh_effort,max_effort;auto/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;auto/deepseek-v4-pro=effort;auto/gemini-3.8-flash=effort;auto/gemini-4-argon=effort;auto/glm-5.3=effort,xhigh_effort,max_effort;auto/glm-5.3-flash=effort,xhigh_effort,max_effort;auto/grok-4.7=effort,xhigh_effort;auto/kimi-k3=effort,xhigh_effort,max_effort;auto/mimo-v2.6-pro=effort,xhigh_effort,max_effort;auto/qwen3.8-max=effort,xhigh_effort;auto/kimi-k3.1-pro=effort,xhigh_effort,max_effort;auto/auto=effort,xhigh_effort,max_effort;auto/glm-5.4=effort,xhigh_effort,max_effort;auto/hy4std=effort;auto/hy4flash-free=effort;auto/hy4flash=effort;auto/minimax-m4=effort,xhigh_effort,max_effort;auto/step-5=effort,xhigh_effort,max_effort;auto/ultimate=effort,xhigh_effort,max_effort;auto/nemotron-3.5-lightning-free=effort;tinimodel/claude-haiku-5-5=effort,xhigh_effort,max_effort;tinimodel/claude-opus-5-5=effort,xhigh_effort,max_effort;tinimodel/claude-sonnet-5-5=effort,xhigh_effort,max_effort;bai/minimax-m3.1-flash=effort,xhigh_effort,max_effort;bai/glm-5.2=effort,xhigh_effort,max_effort;bai/gpt-6.2-astra=effort,xhigh_effort,max_effort;bai/gpt-6.2-sol=effort,xhigh_effort,max_effort;bai/gpt-6.1-terra=effort,xhigh_effort,max_effort;bai/gpt-6.1-sol=effort,xhigh_effort,max_effort;bai/gpt-6-astra=effort,xhigh_effort,max_effort;bai/gpt-6-sol=effort,xhigh_effort,max_effort;bai/gpt-6-luna=effort,xhigh_effort,max_effort;bai/gpt-5.6-sol=effort,xhigh_effort,max_effort;bai/gpt-5.6-terra=effort,xhigh_effort,max_effort;bai/gpt-5.6-luna=effort,xhigh_effort,max_effort;bai/gpt-5.5=effort,xhigh_effort;bai/gpt-5.5-instant=effort;bai/gpt-5.4=effort,xhigh_effort;bai/gpt-5.2=effort,xhigh_effort;bai/gpt-5.4-pro=effort,xhigh_effort;bai/gpt-5.4-mini=effort,xhigh_effort;bai/gpt-5-mini=effort;bai/gpt-5.4-nano=effort,xhigh_effort;bai/gpt-5-nano=effort;cloudtop/gpt-5.6-terra=effort,xhigh_effort,max_effort;cloudtop/gpt-5.6-luna=effort,xhigh_effort,max_effort;cloudtop/gpt-5.5=effort,xhigh_effort;cloudtop/gpt-5.6-sol=effort,xhigh_effort,max_effort;evomap/evomap-glm-5.2=effort,xhigh_effort,max_effort;relay-1y/deepseek-v4.1-flash:1017=effort,xhigh_effort,max_effort;opencode-zen/deepseek-v4.1-flash-free=effort,xhigh_effort,max_effort;opencode-zen/claude-fable-5-1=effort,xhigh_effort,max_effort;opencode-zen/claude-haiku-5-5=effort,xhigh_effort,max_effort;opencode-zen/claude-opus-5-5=effort,xhigh_effort,max_effort;opencode-zen/claude-sonnet-5-5=effort,xhigh_effort,max_effort;opencode-zen/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;opencode-zen/deepseek-v4-pro=effort,xhigh_effort,max_effort;opencode-zen/gemini-3.5-flash-lite=effort;opencode-zen/gemini-3.8-flash=effort;opencode-zen/gemini-4-argon=effort;opencode-zen/glm-5.3=effort,xhigh_effort,max_effort;opencode-zen/glm-5.3-flash=effort,xhigh_effort,max_effort;opencode-zen/gpt-5.3-codex=effort,xhigh_effort;opencode-zen/gpt-5.3-codex-spark=effort,xhigh_effort;opencode-zen/gpt-5.4-mini=effort,xhigh_effort;opencode-zen/gpt-5.4-nano=effort,xhigh_effort;opencode-zen/gpt-5.5=effort,xhigh_effort;opencode-zen/gpt-5.5-pro=effort,xhigh_effort;opencode-zen/gpt-6-astra=effort,xhigh_effort,max_effort;opencode-zen/gpt-6.1-sol=effort,xhigh_effort,max_effort;opencode-zen/gpt-6-luna=effort,xhigh_effort,max_effort;kilo/baidu/ernie-5.5-flash-preview:free=effort;kilo/liquid/lfm-3-1.7b:free=effort;kilo/particle-ai/particle-1:free=effort,xhigh_effort,max_effort;kilo/nvidia/nemotron-3.5-super-vl:free=effort;kilo/nvidia/nemotron-3.5-lightning:free=effort;kilo/nvidia/nemotron-3-ultra-550b-a55b:free=effort;kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free=effort;kilo/reflection/beam-free=effort,xhigh_effort,max_effort;kilo/stealth/glyph-cluster=effort,xhigh_effort;opencode-go/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;opencode-go/deepseek-v4-pro=effort,xhigh_effort,max_effort;opencode-go/glm-5.3=effort,xhigh_effort,max_effort;opencode-go/grok-4.7=effort,xhigh_effort;opencode-go/muse-spark-1.2-contributor=effort,xhigh_effort;opencode-go/muse-spark-1.3-contributor=effort,xhigh_effort;opencode-go/glm-5.3-flash=effort,xhigh_effort,max_effort;opencode-go/gpt-5.6-luna=effort,xhigh_effort,max_effort;opencode-go/gpt-6-luna=effort,xhigh_effort,max_effort;opencode-go/claude-haiku-5-5=effort,xhigh_effort,max_effort;opencode-go/kimi-k3=effort,xhigh_effort,max_effort;opencode-go/minimax-m3.1-flash=effort,xhigh_effort,max_effort;opencode-go/qwen3.8-max=effort,xhigh_effort;opencode-go/qwen3.8-flash=effort,xhigh_effort;opencode-go/kimi-k3.1-pro=effort,xhigh_effort,max_effort;opencode-go/gemini-4-argon=effort;opencode-go/hy4=effort;opencode-go/qwen4-max=effort,xhigh_effort;zq/deepseek-flash=effort,xhigh_effort,max_effort;grok/grok-4.7=effort,xhigh_effort;grok/grok-4.7@500k=effort,xhigh_effort;kiro/auto=effort,xhigh_effort,max_effort;zcode/glm-5.4=effort,xhigh_effort,max_effort;zcode/glm-5.3-flash=effort,xhigh_effort,max_effort;zcode/glm-5.2=effort,xhigh_effort,max_effort;zcode/glm-5-turbo=effort;workbuddy/auto=effort,xhigh_effort,max_effort;workbuddy/hy4std=effort;workbuddy/hy4flash-free=effort;workbuddy/hy4flash=effort;workbuddy/minimax-m4=effort,xhigh_effort,max_effort;workbuddy/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;workbuddy/glm-5.4=effort,xhigh_effort,max_effort;workbuddy/glm-5.3-flash=effort,xhigh_effort,max_effort;workbuddy/space-bunny=effort,xhigh_effort,max_effort;workbuddy/minimax-m3.1-flash=effort,xhigh_effort,max_effort;workbuddy/kimi-k3.1-pro=effort,xhigh_effort,max_effort;workbuddy/kimi-k3-1=effort,xhigh_effort,max_effort;workbuddy/deepseek-v4-pro=effort,xhigh_effort;workbuddy/step-5=effort,xhigh_effort,max_effort;workbuddy/mimo-v2.6-pro=effort,xhigh_effort,max_effort;workbuddy-ai/max-model=effort,xhigh_effort,max_effort;workbuddy-ai/hy4std=effort;workbuddy-ai/hy4flash=effort;workbuddy-ai/hy4flash-free=effort;workbuddy-ai/minimax-m4=effort,xhigh_effort,max_effort;workbuddy-ai/deepseek-v4.1-flash-sg=effort,xhigh_effort,max_effort;workbuddy-ai/deepseek-v4.1-flash=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.2-astra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6-astra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.2-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.1-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6.1-terra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-6-luna=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-5.6-sol=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-5.6-terra=effort,xhigh_effort,max_effort;workbuddy-ai/gpt-5.6-luna=effort,xhigh_effort,max_effort;workbuddy-ai/grok-4.7=effort,xhigh_effort;workbuddy-ai/gemini-3.8-flash=effort",
     "ENABLE_TOOL_SEARCH": "true",
     "CLAUDE_CODE_AUTO_MODE_SERVER": "0",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "group/deepseek[1m]",

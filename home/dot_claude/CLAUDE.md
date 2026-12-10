@@ -1,5 +1,3 @@
-@RTK.md
-
 <!-- magpie:begin · written by magpie from its Library -->
 <!-- CODEGRAPH_START -->
 ## CodeGraph
@@ -57,6 +55,7 @@ Auto-Clarity: drop caveman for security warnings, irreversible actions, user con
 Boundaries: code/commits/PRs written normal.
 <!-- caveman-end -->
 
+caveman每次自动打开
 惯用技术栈
 可以使用unix toolchain，在终端中集成好了；
 使用uv，bun，pnpm，不要用pip，npm；
