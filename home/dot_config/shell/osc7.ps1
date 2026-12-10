@@ -1,6 +1,10 @@
 # ==============================================================================
 # OSC 7 CWD Reporting for Terminals (Herdr, Windows Terminal, Ghostty, WezTerm)
 # ==============================================================================
+# T3 Code terminals set TERM_PROGRAM=t3code but do not parse OSC 7, so the
+# sequence would be printed as literal noise on every prompt.
+if ($env:TERM_PROGRAM -eq 't3code') { return }
+
 if (-not $Global:_osc7_prompt_wrapped) {
     $Global:_orig_osc7_prompt = $function:prompt
     function Global:prompt {
